@@ -37,6 +37,14 @@ gradlePlugin {
             id = "com.ravi.lenspulse"
             implementationClass = "com.ravi.lenspulse.plugin.LensPulsePlugin"
         }
+        // On JitPack, also publish under the id JitPack can serve (com.github.<user>.<repo>), so apps
+        // just write id("com.github.ravioriginfo.LensPulse") version "<tag>" with the jitpack.io repo.
+        if (onJitPack) {
+            create("lensPulseJitPack") {
+                id = group.toString()
+                implementationClass = "com.ravi.lenspulse.plugin.LensPulsePlugin"
+            }
+        }
     }
 }
 
