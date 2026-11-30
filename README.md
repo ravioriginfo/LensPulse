@@ -30,8 +30,8 @@ you're changing LensPulse itself.
 ### Option A: JitPack
 
 JitPack builds LensPulse from the GitHub repo the first time someone asks for a version
-(`jitpack.yml` holds the build steps). Coordinates are `com.github.<user>.<repo>:<module>:<tag>`,
-for example `com.github.<user>.LensPulse:lenspulse:0.1.0`.
+(`jitpack.yml` holds the build steps). Coordinates are `com.github.ravioriginfo.LensPulse:<module>:<tag>`,
+for example `com.github.ravioriginfo.LensPulse:lenspulse:0.1.0`.
 
 To release a version, push a tag; JitPack builds it on first request:
 
@@ -39,7 +39,7 @@ To release a version, push a tag; JitPack builds it on first request:
 git tag 0.1.0 && git push origin 0.1.0
 ```
 
-Build logs: `https://jitpack.io/#<user>/LensPulse`.
+Build logs: `https://jitpack.io/#ravioriginfo/LensPulse`.
 
 In the app's **`settings.gradle.kts`**:
 
@@ -55,7 +55,7 @@ pluginManagement {
     resolutionStrategy {
         eachPlugin {
             if (requested.id.id == "com.ravi.lenspulse") {
-                useModule("com.github.<user>.LensPulse:lenspulse-gradle-plugin:${requested.version}")
+                useModule("com.github.ravioriginfo.LensPulse:lenspulse-gradle-plugin:${requested.version}")
             }
         }
     }
@@ -78,8 +78,8 @@ plugins {
 }
 
 dependencies {
-    implementation("com.github.<user>.LensPulse:lenspulse:0.1.0")
-    implementation("com.github.<user>.LensPulse:lenspulse-okhttp:0.1.0") // only if you use OkHttp / Retrofit
+    implementation("com.github.ravioriginfo.LensPulse:lenspulse:0.1.0")
+    implementation("com.github.ravioriginfo.LensPulse:lenspulse-okhttp:0.1.0") // only if you use OkHttp / Retrofit
 }
 ```
 
@@ -322,7 +322,7 @@ them all. Library modules follow the app's `ENABLE_CODE_LENSPULSE` too.
 |---|---|
 | No bubble | Is `ENABLE_CODE_LENSPULSE = true`? Is `install()` in `Application.onCreate()` and the `Application` registered in the manifest? Did you shake it off? |
 | Plugin `com.ravi.lenspulse` not found | Maven local: `mavenLocal()` in `pluginManagement.repositories`, and the plugin published (`./gradlew -p build-logic publishToMavenLocal`). JitPack: the `eachPlugin { useModule(…) }` block, and the tag's build green on jitpack.io |
-| JitPack: dependency not found | Open `https://jitpack.io/#<user>/LensPulse`, pick the tag and read the build log |
+| JitPack: dependency not found | Open `https://jitpack.io/#ravioriginfo/LensPulse`, pick the tag and read the build log |
 | Flow tab empty / no snippets | Plugin applied to that module? Package inside `tracePackages`? Variant excluded by `variants`? |
 | Network tab empty | `LensPulseInterceptor()` added to the client that actually makes the calls |
 | Switch is `false` but LensPulse is still in the APK | Plugin applied to the **app** module? Value written as a literal `false`? |
