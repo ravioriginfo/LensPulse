@@ -1,9 +1,0 @@
-com.ravi.lenspulse.okhttp.noop.lenspulse-okhttp-noop-pngs-0 D:\add_ons\projects\me\LensPulse\lenspulse-okhttp-noop\build\generated\res\pngs\release
-com.ravi.lenspulse.okhttp.noop.lenspulse-okhttp-noop-updated_navigation_xml-1 D:\add_ons\projects\me\LensPulse\lenspulse-okhttp-noop\build\generated\updated_navigation_xml\release
-com.ravi.lenspulse.okhttp.noop.lenspulse-okhttp-noop-mergeReleaseResources-2 D:\add_ons\projects\me\LensPulse\lenspulse-okhttp-noop\build\intermediates\incremental\release\mergeReleaseResources\merged.dir
-com.ravi.lenspulse.okhttp.noop.lenspulse-okhttp-noop-mergeReleaseResources-3 D:\add_ons\projects\me\LensPulse\lenspulse-okhttp-noop\build\intermediates\incremental\release\mergeReleaseResources\stripped.dir
-com.ravi.lenspulse.okhttp.noop.lenspulse-okhttp-noop-release-4 D:\add_ons\projects\me\LensPulse\lenspulse-okhttp-noop\build\intermediates\merged_res\release\mergeReleaseResources
-com.ravi.lenspulse.okhttp.noop.lenspulse-okhttp-noop-release-5 D:\add_ons\projects\me\LensPulse\lenspulse-okhttp-noop\build\intermediates\packaged_res\release\packageReleaseResources
-com.ravi.lenspulse.okhttp.noop.lenspulse-okhttp-noop-main-6 D:\add_ons\projects\me\LensPulse\lenspulse-okhttp-noop\src\main\res
-com.ravi.lenspulse.okhttp.noop.lenspulse-okhttp-noop-release-7 D:\add_ons\projects\me\LensPulse\lenspulse-okhttp-noop\src\release\res
-gradleHome-0 C:\Users\pc\.gradle
