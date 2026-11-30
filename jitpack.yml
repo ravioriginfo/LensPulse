@@ -1,0 +1,11 @@
+# JitPack build: https://jitpack.io
+# Gradle downloads the JDK 25 it needs (gradle/gradle-daemon-jvm.properties); 17 only launches it.
+jdk:
+  - openjdk17
+before_install:
+  # Accept Android SDK licenses so AGP can download platform 37 / build tools if the image lacks them.
+  - if command -v sdkmanager >/dev/null 2>&1; then yes | sdkmanager --licenses >/dev/null || true; fi
+install:
+  # The Gradle plugin is an included build, so JitPack's default command would skip it.
+  - ./gradlew -p build-logic publishToMavenLocal
+  - ./gradlew :lenspulse:publishToMavenLocal :lenspulse-okhttp:publishToMavenLocal :lenspulse-noop:publishToMavenLocal :lenspulse-okhttp-noop:publishToMavenLocal

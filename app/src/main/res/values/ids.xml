@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="checkout_container" type="id" />
+    <item name="btn_continue" type="id" />
+    <item name="btn_pay" type="id" />
+    <item name="onboarding_container" type="id" />
+    <item name="btn_next_1" type="id" />
+    <item name="btn_next_2" type="id" />
+    <item name="btn_next_3" type="id" />
+    <item name="btn_skip" type="id" />
+</resources>
