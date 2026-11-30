@@ -1,0 +1,4 @@
+#Mon Nov 30 14:54:09 IST 2026
+base.0=D\:\\add_ons\\projects\\me\\LensPulse\\app\\build\\intermediates\\dex\\release\\minifyReleaseWithR8\\classes.dex
+path.0=classes.dex
+renamed.0=classes.dex

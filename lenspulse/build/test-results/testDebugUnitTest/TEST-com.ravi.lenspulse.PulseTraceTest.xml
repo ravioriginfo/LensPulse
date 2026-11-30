@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ravi.lenspulse.PulseTraceTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-30T09:16:21.195Z" hostname="DESKTOP-D78RCIT" time="0.012">
+  <properties/>
+  <testcase name="buildsTreeCoalescesRepeatsAndSurvivesMissingExit" classname="com.ravi.lenspulse.PulseTraceTest" time="0.008"/>
+  <testcase name="inactiveRecordsNothing" classname="com.ravi.lenspulse.PulseTraceTest" time="0.001"/>
+  <testcase name="readableNames" classname="com.ravi.lenspulse.PulseTraceTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

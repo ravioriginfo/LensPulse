@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <item name="btn_continue" type="id"/>
+    <item name="btn_next_1" type="id"/>
+    <item name="btn_next_2" type="id"/>
+    <item name="btn_next_3" type="id"/>
+    <item name="btn_pay" type="id"/>
+    <item name="btn_skip" type="id"/>
+    <item name="checkout_container" type="id"/>
+    <item name="onboarding_container" type="id"/>
+    <string name="app_name">LensPulse Sample</string>
+    <style name="Base.Theme.LensPulse" parent="Theme.Material3.DayNight.NoActionBar">
+        
+        
+    </style>
+    <style name="Theme.LensPulse" parent="Base.Theme.LensPulse"/>
+</resources>

@@ -1,0 +1,60 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.github.jptest.LensPulse",
+    "module": "lenspulse-gradle-plugin",
+    "version": "0.1.0-jp",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "lenspulse-gradle-plugin-0.1.0-jp.jar",
+          "url": "lenspulse-gradle-plugin-0.1.0-jp.jar",
+          "size": 27890,
+          "sha512": "2ec500d777911f6ffce3a6ba2949e95cc85091713c8bd602d598853dee31b313a6e53dfe585c6394dd5bf4f8bbb5a1c920a81993b8031f3ff2abfb8a0d8d369c",
+          "sha256": "0089c782d0f84a77e7f4935caf80c76576ac1018bd81970bbbfc75ceae46aabc",
+          "sha1": "899688fab432f6844142b0b08759c1e842b8cac5",
+          "md5": "de850a5c247407fa4fadc3c22957c917"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "lenspulse-gradle-plugin-0.1.0-jp.jar",
+          "url": "lenspulse-gradle-plugin-0.1.0-jp.jar",
+          "size": 27890,
+          "sha512": "2ec500d777911f6ffce3a6ba2949e95cc85091713c8bd602d598853dee31b313a6e53dfe585c6394dd5bf4f8bbb5a1c920a81993b8031f3ff2abfb8a0d8d369c",
+          "sha256": "0089c782d0f84a77e7f4935caf80c76576ac1018bd81970bbbfc75ceae46aabc",
+          "sha1": "899688fab432f6844142b0b08759c1e842b8cac5",
+          "md5": "de850a5c247407fa4fadc3c22957c917"
+        }
+      ]
+    }
+  ]
+}

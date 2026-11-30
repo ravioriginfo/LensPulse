@@ -1,0 +1,9 @@
+com.ravi.lenspulse-pngs-0 D:\add_ons\projects\me\LensPulse\lenspulse\build\generated\res\pngs\release
+com.ravi.lenspulse-updated_navigation_xml-1 D:\add_ons\projects\me\LensPulse\lenspulse\build\generated\updated_navigation_xml\release
+com.ravi.lenspulse-mergeReleaseResources-2 D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\incremental\release\mergeReleaseResources\merged.dir
+com.ravi.lenspulse-mergeReleaseResources-3 D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\incremental\release\mergeReleaseResources\stripped.dir
+com.ravi.lenspulse-release-4 D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\merged_res\release\mergeReleaseResources
+com.ravi.lenspulse-release-5 D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\packaged_res\release\packageReleaseResources
+com.ravi.lenspulse-main-6 D:\add_ons\projects\me\LensPulse\lenspulse\src\main\res
+com.ravi.lenspulse-release-7 D:\add_ons\projects\me\LensPulse\lenspulse\src\release\res
+gradleHome-0 C:\Users\pc\.gradle

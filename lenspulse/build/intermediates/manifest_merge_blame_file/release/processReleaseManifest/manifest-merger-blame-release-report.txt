@@ -1,0 +1,47 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.ravi.lenspulse" >
+4
+5    <uses-sdk android:minSdkVersion="27" />
+5-->INJECTED
+5-->INJECTED
+6
+7    <application>
+7-->D:\add_ons\projects\me\LensPulse\lenspulse\src\main\AndroidManifest.xml:4:5-23:19
+8        <activity
+8-->D:\add_ons\projects\me\LensPulse\lenspulse\src\main\AndroidManifest.xml:5:9-12:58
+9            android:name="com.ravi.lenspulse.ui.LensPulseActivity"
+9-->D:\add_ons\projects\me\LensPulse\lenspulse\src\main\AndroidManifest.xml:6:13-67
+10            android:exported="false"
+10-->D:\add_ons\projects\me\LensPulse\lenspulse\src\main\AndroidManifest.xml:7:13-37
+11            android:label="LensPulse"
+11-->D:\add_ons\projects\me\LensPulse\lenspulse\src\main\AndroidManifest.xml:8:13-38
+12            android:launchMode="singleTask"
+12-->D:\add_ons\projects\me\LensPulse\lenspulse\src\main\AndroidManifest.xml:9:13-44
+13            android:taskAffinity="${applicationId}.lenspulse"
+13-->D:\add_ons\projects\me\LensPulse\lenspulse\src\main\AndroidManifest.xml:10:13-62
+14            android:theme="@style/LpTheme"
+14-->D:\add_ons\projects\me\LensPulse\lenspulse\src\main\AndroidManifest.xml:11:13-43
+15            android:windowSoftInputMode="adjustResize" />
+15-->D:\add_ons\projects\me\LensPulse\lenspulse\src\main\AndroidManifest.xml:12:13-55
+16
+17        <provider
+17-->D:\add_ons\projects\me\LensPulse\lenspulse\src\main\AndroidManifest.xml:14:9-22:20
+18            android:name="com.ravi.lenspulse.ui.share.LensPulseFileProvider"
+18-->D:\add_ons\projects\me\LensPulse\lenspulse\src\main\AndroidManifest.xml:15:13-77
+19            android:authorities="${applicationId}.lenspulse.files"
+19-->D:\add_ons\projects\me\LensPulse\lenspulse\src\main\AndroidManifest.xml:16:13-67
+20            android:exported="false"
+20-->D:\add_ons\projects\me\LensPulse\lenspulse\src\main\AndroidManifest.xml:17:13-37
+21            android:grantUriPermissions="true" >
+21-->D:\add_ons\projects\me\LensPulse\lenspulse\src\main\AndroidManifest.xml:18:13-47
+22            <meta-data
+22-->D:\add_ons\projects\me\LensPulse\lenspulse\src\main\AndroidManifest.xml:19:13-21:57
+23                android:name="android.support.FILE_PROVIDER_PATHS"
+23-->D:\add_ons\projects\me\LensPulse\lenspulse\src\main\AndroidManifest.xml:20:17-67
+24                android:resource="@xml/lp_file_paths" />
+24-->D:\add_ons\projects\me\LensPulse\lenspulse\src\main\AndroidManifest.xml:21:17-54
+25        </provider>
+26    </application>
+27
+28</manifest>

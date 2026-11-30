@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lp_accent">#22C55E</color>
+    <color name="lp_bg">#1E2538</color>
+    <color name="lp_code">#FB923C</color>
+    <color name="lp_code_bg">#18181B</color>
+    <color name="lp_code_gutter">#71717A</color>
+    <color name="lp_code_line">#27272A</color>
+    <color name="lp_code_text">#E4E4E7</color>
+    <color name="lp_debug">#7A89A6</color>
+    <color name="lp_error">#F2545B</color>
+    <color name="lp_header">#161C2B</color>
+    <color name="lp_info">#5AA9FF</color>
+    <color name="lp_line">#26FFFFFF</color>
+    <color name="lp_network">#2DD4BF</color>
+    <color name="lp_ok">#3DDC84</color>
+    <color name="lp_on_accent">#FFFFFF</color>
+    <color name="lp_screen">#3DDC84</color>
+    <color name="lp_scrim">#66000000</color>
+    <color name="lp_surface">#252D43</color>
+    <color name="lp_surface_2">#2D3650</color>
+    <color name="lp_tap">#C084FC</color>
+    <color name="lp_text">#FFFFFF</color>
+    <color name="lp_text_2">#B6C0D3</color>
+    <color name="lp_text_3">#7A89A6</color>
+    <color name="lp_time">#5AA9FF</color>
+    <color name="lp_warn">#F59E0B</color>
+    <style name="LpSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/LpSheetStyle</item>
+    </style>
+    <style name="LpSheetStyle" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/lp_surface</item>
+    </style>
+    <style name="LpTheme" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/lp_accent</item>
+        <item name="colorOnPrimary">@color/lp_on_accent</item>
+        <item name="colorSecondary">@color/lp_accent</item>
+        <item name="colorSurface">@color/lp_surface</item>
+        <item name="colorOnSurface">@color/lp_text</item>
+        <item name="colorSurfaceContainer">@color/lp_surface</item>
+        <item name="colorSecondaryContainer">@color/lp_surface_2</item>
+        <item name="android:colorBackground">@color/lp_bg</item>
+        <item name="android:windowBackground">@color/lp_bg</item>
+        <item name="bottomSheetDialogTheme">@style/LpSheet</item>
+    </style>
+</resources>
