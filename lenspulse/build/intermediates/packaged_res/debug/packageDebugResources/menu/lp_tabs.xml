@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:id="@+id/lp_tab_flow" android:icon="@drawable/lp_ic_flow" android:title="Flow" />
-    <item android:id="@+id/lp_tab_timeline" android:icon="@drawable/lp_ic_timeline" android:title="Timeline" />
-    <item android:id="@+id/lp_tab_network" android:icon="@drawable/lp_ic_network" android:title="Network" />
-    <item android:id="@+id/lp_tab_sessions" android:icon="@drawable/lp_ic_sessions" android:title="Sessions" />
-    <item android:id="@+id/lp_tab_insights" android:icon="@drawable/lp_ic_insights" android:title="Insights" />
-</menu>

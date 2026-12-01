@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.ravi.lenspulse.StackFramesTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-01T05:16:04.090Z" hostname="DESKTOP-D78RCIT" time="0.004">
-  <properties/>
-  <testcase name="groupsFrameworkRunsAndKeepsCaller" classname="com.ravi.lenspulse.StackFramesTest" time="0.003"/>
-  <testcase name="shortNames" classname="com.ravi.lenspulse.StackFramesTest" time="0.0"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>

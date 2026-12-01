@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.ravi.lenspulse.EntryJsonTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-01T05:16:03.807Z" hostname="DESKTOP-D78RCIT" time="0.084">
-  <properties/>
-  <testcase name="sessionRoundTrip" classname="com.ravi.lenspulse.EntryJsonTest" time="0.066"/>
-  <testcase name="roundTripsEveryKind" classname="com.ravi.lenspulse.EntryJsonTest" time="0.015"/>
-  <testcase name="unknownKindIsSkipped" classname="com.ravi.lenspulse.EntryJsonTest" time="0.002"/>
-  <system-out><![CDATA[]]></system-out>
-  <system-err><![CDATA[]]></system-err>
-</testsuite>
