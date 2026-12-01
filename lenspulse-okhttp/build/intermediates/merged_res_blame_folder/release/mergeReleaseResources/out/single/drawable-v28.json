@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/drawable-v28/m3_focus_ring_framework_button_background_shape.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-material-1.14.0-8:/drawable-v28/m3_focus_ring_framework_button_background_shape.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/drawable-v28/m3_focus_ring_framework_button_background.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-material-1.14.0-8:/drawable-v28/m3_focus_ring_framework_button_background.xml"
+    }
+]

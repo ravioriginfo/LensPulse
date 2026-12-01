@@ -1,0 +1,74 @@
+[
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/interpolator/mtrl_linear.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-material-1.14.0-8:/interpolator/mtrl_linear.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/interpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_1.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-appcompat-1.8.0-32:/interpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_1.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/interpolator/m3_sys_motion_easing_standard_decelerate.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-material-1.14.0-8:/interpolator/m3_sys_motion_easing_standard_decelerate.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/interpolator/fast_out_slow_in.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-appcompat-1.8.0-32:/interpolator/fast_out_slow_in.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/interpolator/m3_sys_motion_easing_emphasized_accelerate.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-material-1.14.0-8:/interpolator/m3_sys_motion_easing_emphasized_accelerate.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/interpolator/btn_radio_to_off_mtrl_animation_interpolator_0.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-appcompat-1.8.0-32:/interpolator/btn_radio_to_off_mtrl_animation_interpolator_0.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/interpolator/m3_sys_motion_easing_linear.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-material-1.14.0-8:/interpolator/m3_sys_motion_easing_linear.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/interpolator/m3_sys_motion_easing_emphasized.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-material-1.14.0-8:/interpolator/m3_sys_motion_easing_emphasized.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/interpolator/btn_radio_to_on_mtrl_animation_interpolator_0.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-appcompat-1.8.0-32:/interpolator/btn_radio_to_on_mtrl_animation_interpolator_0.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/interpolator/btn_checkbox_checked_mtrl_animation_interpolator_1.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-appcompat-1.8.0-32:/interpolator/btn_checkbox_checked_mtrl_animation_interpolator_1.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/interpolator/m3_sys_motion_easing_standard_accelerate.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-material-1.14.0-8:/interpolator/m3_sys_motion_easing_standard_accelerate.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/interpolator/mtrl_fast_out_slow_in.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-material-1.14.0-8:/interpolator/mtrl_fast_out_slow_in.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/interpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_0.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-appcompat-1.8.0-32:/interpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_0.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/interpolator/m3_sys_motion_easing_standard.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-material-1.14.0-8:/interpolator/m3_sys_motion_easing_standard.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/interpolator/mtrl_fast_out_linear_in.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-material-1.14.0-8:/interpolator/mtrl_fast_out_linear_in.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/interpolator/btn_checkbox_checked_mtrl_animation_interpolator_0.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-appcompat-1.8.0-32:/interpolator/btn_checkbox_checked_mtrl_animation_interpolator_0.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/interpolator/mtrl_linear_out_slow_in.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-material-1.14.0-8:/interpolator/mtrl_linear_out_slow_in.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/interpolator/m3_sys_motion_easing_emphasized_decelerate.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-material-1.14.0-8:/interpolator/m3_sys_motion_easing_emphasized_decelerate.xml"
+    }
+]

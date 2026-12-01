@@ -1,0 +1,124 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.github.jptest.LensPulse",
+    "module": "lenspulse-okhttp",
+    "version": "0.1.1-jp",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "com.github.jptest.LensPulse",
+          "module": "lenspulse",
+          "version": {
+            "requires": "0.1.1-jp"
+          }
+        },
+        {
+          "group": "com.squareup.okhttp3",
+          "module": "okhttp",
+          "version": {
+            "requires": "4.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "lenspulse-okhttp-0.1.1-jp.aar",
+          "url": "lenspulse-okhttp-0.1.1-jp.aar",
+          "size": 7549,
+          "sha512": "129c545262eefd5f9cc7d401025fa92937f84b592449aec21f95f33c744ab6884743f6d1e6f1407f5a35e5e925f934831167217186bdeeed604961f1ee21d258",
+          "sha256": "cea748beb705b7e98179ddf82caf895f6c9e1dd8e818bfb9c58ce6567fa15f5b",
+          "sha1": "86166c720cd15ffae7939c7100f1091ea4e75b86",
+          "md5": "9ea1bc467815e7505d88f3b9e01ff444"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.github.jptest.LensPulse",
+          "module": "lenspulse",
+          "version": {
+            "requires": "0.1.1-jp"
+          }
+        },
+        {
+          "group": "com.squareup.okhttp3",
+          "module": "okhttp",
+          "version": {
+            "requires": "4.12.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "lenspulse-okhttp-0.1.1-jp.aar",
+          "url": "lenspulse-okhttp-0.1.1-jp.aar",
+          "size": 7549,
+          "sha512": "129c545262eefd5f9cc7d401025fa92937f84b592449aec21f95f33c744ab6884743f6d1e6f1407f5a35e5e925f934831167217186bdeeed604961f1ee21d258",
+          "sha256": "cea748beb705b7e98179ddf82caf895f6c9e1dd8e818bfb9c58ce6567fa15f5b",
+          "sha1": "86166c720cd15ffae7939c7100f1091ea4e75b86",
+          "md5": "9ea1bc467815e7505d88f3b9e01ff444"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "lenspulse-okhttp-0.1.1-jp-sources.jar",
+          "url": "lenspulse-okhttp-0.1.1-jp-sources.jar",
+          "size": 2357,
+          "sha512": "180e190e32a81663394800563bf571ddfb6bbaeb9aa79edf9e53f4846deb1dd78c14bd5de35daf59057fbe8145a217dd680b107a28d90a2cffcd36d4c34d56cb",
+          "sha256": "e8e6f6c6cbb8cf679b22068eb4bc9662bf26555a5f905ebed98d5e94e3183dd3",
+          "sha1": "781eb814b4730e01ee38e506996cbabbf332b6b7",
+          "md5": "6be53b10a06a292b43105e8f24b048e1"
+        }
+      ]
+    }
+  ]
+}

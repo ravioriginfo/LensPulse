@@ -1,0 +1,228 @@
+C:\Users\pc\.gradle\caches\9.6.0\transforms\e4b31af0ae121436e53233860ad5aa2d\transformed\lifecycle-runtime-release\jars\lint.jar: Warning: Library lint checks reference invalid APIs; these checks will be skipped!
+
+Lint found an issue registry (androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry)
+which contains some references to invalid API:
+org.jetbrains.kotlin.asJava.elements.KtLightModifierList#getKotlinOrigin(): org.jetbrains.kotlin.psi.KtModifierList
+(Referenced from androidx/lifecycle/lint/LifecycleWhenChecksKt.class)
+
+Therefore, this lint check library is not included
+in analysis. This affects the following lint checks:
+UnsafeLifecycleWhenUsage,RepeatOnLifecycleWrongUsage
+
+To use this lint check, upgrade to a more recent version
+of the library. [ObsoleteLintCustomCheck]
+
+   Explanation for issues of type "ObsoleteLintCustomCheck":
+   Lint can be extended with "custom checks": additional checks implemented by
+   developers and libraries to for example enforce specific API usages
+   required by a library or a company coding style guideline.
+
+   The Lint APIs are not yet stable, so these checks may either cause a
+   performance degradation, or stop working, or provide wrong results.
+
+   This warning flags custom lint checks that are found to be using obsolete
+   APIs and will need to be updated to run in the current lint environment.
+
+   It may also flag issues found to be using a newer version of the API,
+   meaning that you need to use a newer version of lint (or Android Studio or
+   Gradle plugin etc) to work with these checks.
+
+D:\add_ons\projects\me\LensPulse\app\build.gradle.kts:16: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk = 36
+        ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application or sdk runs on a version of Android that is more
+   recent than your targetSdk specifies that it has been tested with, various
+   compatibility modes kick in. This ensures that your application continues
+   to work, but it may look out of place. For example, if the targetSdk is
+   less than 14, your app may get an option button in the UI.
+
+   To fix this issue, set the targetSdk to the highest available value. Then
+   test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+D:\add_ons\projects\me\LensPulse\app\src\main\java\com\ravi\lenspulse\sample\SplashActivity.kt:13: Warning: The application should not provide its own launch screen [CustomSplashScreen]
+class SplashActivity : AppCompatActivity() {
+      ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "CustomSplashScreen":
+   Starting in Android 12 (API 31+), the application's Launch Screen is
+   provided by the system and the application should not create its own,
+   otherwise the user will see two splashscreens. Please check the
+   SplashScreen class to check how the Splash Screen can be controlled and
+   customized.
+
+   https://developer.android.com/guide/topics/ui/splash-screen
+
+D:\add_ons\projects\me\LensPulse\app\build.gradle.kts:10: Warning: A newer version of compileSdk than 36 is available: 37 [GradleDependency]
+        version = release(36)
+                  ~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\gradle\libs.versions.toml:3: Warning: A newer version of androidx.core:core-ktx than 1.18.0 is available: 1.19.1 [GradleDependency]
+coreKtx = "1.18.0"
+          ~~~~~~~~
+D:\add_ons\projects\me\LensPulse\gradle\libs.versions.toml:12: Warning: A newer version of androidx.lifecycle:lifecycle-process than 2.9.4 is available: 2.11.1 [GradleDependency]
+lifecycle = "2.9.4"
+            ~~~~~~~
+D:\add_ons\projects\me\LensPulse\gradle\libs.versions.toml:13: Warning: A newer version of androidx.fragment:fragment-ktx than 1.8.9 is available: 1.9.1 [GradleDependency]
+fragment = "1.8.9"
+           ~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+D:\add_ons\projects\me\LensPulse\gradle\libs.versions.toml:11: Warning: A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-android than 1.10.2 is available: 1.11.0 [NewerVersionAvailable]
+coroutines = "1.10.2"
+             ~~~~~~~~
+D:\add_ons\projects\me\LensPulse\gradle\libs.versions.toml:15: Warning: A newer version of com.squareup.okhttp3:okhttp than 4.12.0 is available: 5.5.1 [NewerVersionAvailable]
+okhttp = "4.12.0"
+         ~~~~~~~~
+D:\add_ons\projects\me\LensPulse\gradle\libs.versions.toml:16: Warning: A newer version of org.json:json than 20250517 is available: 20260814 [NewerVersionAvailable]
+orgJson = "20250517"
+          ~~~~~~~~~~
+
+   Explanation for issues of type "NewerVersionAvailable":
+   This detector checks with a central repository to see if there are newer
+   versions available for the dependencies used by this project. This is
+   similar to the GradleDependency check, which checks for newer versions
+   available in the Android SDK tools and libraries, but this works with any
+   MavenCentral dependency, and connects to the library every time, which
+   makes it more flexible but also much slower.
+
+D:\add_ons\projects\me\LensPulse\app\src\main\res\values\colors.xml:3: Warning: The resource R.color.black appears to be unused [UnusedResources]
+    <color name="black">#FF000000</color>
+           ~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\app\src\main\res\values\colors.xml:4: Warning: The resource R.color.white appears to be unused [UnusedResources]
+    <color name="white">#FFFFFFFF</color>
+           ~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests=true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests=true.
+
+   Available options:
+
+   **skip-libraries** (default is true):
+   Whether the unused resource check should skip reporting unused resources in libraries.
+
+   Many libraries will declare resources that are part of the library surface; other modules depending on the library will also reference the resources. To avoid reporting all these resources as unused (in the context of a library), the unused resource check normally skips reporting unused resources in libraries. Instead, run the unused resource check on the consuming app module (along with `checkDependencies=true`).
+
+   However, there are cases where you want to check that all the resources declared in a library are used; in that case, you can disable the skip option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UnusedResources">
+           <option name="skip-libraries" value="true" />
+       </issue>
+   </lint>
+   ```
+
+D:\add_ons\projects\me\LensPulse\app\src\main\java\com\ravi\lenspulse\sample\MainActivity.kt:53: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        status.text = "Cart: $count item(s)"
+                      ~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\app\src\main\java\com\ravi\lenspulse\sample\MainActivity.kt:53: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        status.text = "Cart: $count item(s)"
+                       ~~~~~~
+D:\add_ons\projects\me\LensPulse\app\src\main\java\com\ravi\lenspulse\sample\MainActivity.kt:53: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        status.text = "Cart: $count item(s)"
+                                   ~~~~~~~~
+D:\add_ons\projects\me\LensPulse\app\src\main\java\com\ravi\lenspulse\sample\MainActivity.kt:89: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        status.text = "Total: %.2f".format(total)
+                       ~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\app\src\main\java\com\ravi\lenspulse\sample\OnboardingActivity.kt:65: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            addView(TextView(ctx).apply { text = "Step $step of 3"; alpha = 0.6f })
+                                                 ~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\app\src\main\java\com\ravi\lenspulse\sample\OnboardingActivity.kt:65: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            addView(TextView(ctx).apply { text = "Step $step of 3"; alpha = 0.6f })
+                                                  ~~~~~
+D:\add_ons\projects\me\LensPulse\app\src\main\java\com\ravi\lenspulse\sample\OnboardingActivity.kt:65: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            addView(TextView(ctx).apply { text = "Step $step of 3"; alpha = 0.6f })
+                                                            ~~~~~
+D:\add_ons\projects\me\LensPulse\app\src\main\java\com\ravi\lenspulse\sample\OnboardingActivity.kt:75: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                text = "Skip"
+                        ~~~~
+D:\add_ons\projects\me\LensPulse\app\src\main\java\com\ravi\lenspulse\sample\SplashActivity.kt:18: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            text = "LensPulse sample"
+                    ~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+D:\add_ons\projects\me\LensPulse\app\src\main\res\layout\activity_main.xml:16: Warning: Hardcoded string "LensPulse playground", should use @string resource [HardcodedText]
+            android:text="LensPulse playground"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\app\src\main\res\layout\activity_main.xml:25: Warning: Hardcoded string "Tap around, then open LensPulse from the bubble.", should use @string resource [HardcodedText]
+            android:text="Tap around, then open LensPulse from the bubble."
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\app\src\main\res\layout\activity_main.xml:33: Warning: Hardcoded string "Add to cart", should use @string resource [HardcodedText]
+            android:text="Add to cart" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\app\src\main\res\layout\activity_main.xml:40: Warning: Hardcoded string "Checkout (fragments + stage)", should use @string resource [HardcodedText]
+            android:text="Checkout (fragments + stage)" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\app\src\main\res\layout\activity_main.xml:47: Warning: Hardcoded string "Write logs (V to E)", should use @string resource [HardcodedText]
+            android:text="Write logs (V to E)" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\app\src\main\res\layout\activity_main.xml:54: Warning: Hardcoded string "Call API (200, 404, slow)", should use @string resource [HardcodedText]
+            android:text="Call API (200, 404, slow)" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\app\src\main\res\layout\activity_main.xml:61: Warning: Hardcoded string "Slow work on main thread", should use @string resource [HardcodedText]
+            android:text="Slow work on main thread" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\app\src\main\res\layout\activity_main.xml:68: Warning: Hardcoded string "Freeze main thread 6s (ANR)", should use @string resource [HardcodedText]
+            android:text="Freeze main thread 6s (ANR)" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\app\src\main\res\layout\activity_main.xml:75: Warning: Hardcoded string "Crash the app", should use @string resource [HardcodedText]
+            android:text="Crash the app" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\app\src\main\res\layout\activity_main.xml:82: Warning: Hardcoded string "Open LensPulse", should use @string resource [HardcodedText]
+            android:text="Open LensPulse" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardcodedText":
+   Hardcoding text attributes directly in layout files is bad for several
+   reasons:
+
+   * When creating configuration variations (for example for landscape or
+   portrait) you have to repeat the actual text (and keep it up to date when
+   making changes)
+
+   * The application cannot be translated to other languages by just adding
+   new translations for existing string resources.
+
+   There are quickfixes to automatically extract this hardcoded string into a
+   resource lookup.
+
+0 errors, 31 warnings

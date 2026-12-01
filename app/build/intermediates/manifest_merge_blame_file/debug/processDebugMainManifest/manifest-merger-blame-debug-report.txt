@@ -1,0 +1,192 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.ravi.lenspulse.sample"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+7-->INJECTED
+8        android:minSdkVersion="26"
+8-->INJECTED
+9        android:targetSdkVersion="36" />
+9-->INJECTED
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:5:5-67
+11-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:5:22-64
+12
+13    <permission
+13-->[androidx.core:core:1.18.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\b3a0074eb23613c92b41c9b058c8ff90\transformed\core-1.18.0\AndroidManifest.xml:22:5-24:47
+14        android:name="com.ravi.lenspulse.sample.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+14-->[androidx.core:core:1.18.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\b3a0074eb23613c92b41c9b058c8ff90\transformed\core-1.18.0\AndroidManifest.xml:23:9-81
+15        android:protectionLevel="signature" />
+15-->[androidx.core:core:1.18.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\b3a0074eb23613c92b41c9b058c8ff90\transformed\core-1.18.0\AndroidManifest.xml:24:9-44
+16
+17    <uses-permission android:name="com.ravi.lenspulse.sample.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+17-->[androidx.core:core:1.18.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\b3a0074eb23613c92b41c9b058c8ff90\transformed\core-1.18.0\AndroidManifest.xml:26:5-97
+17-->[androidx.core:core:1.18.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\b3a0074eb23613c92b41c9b058c8ff90\transformed\core-1.18.0\AndroidManifest.xml:26:22-94
+18
+19    <application
+19-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:7:5-36:19
+20        android:name="com.ravi.lenspulse.sample.SampleApp"
+20-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:8:9-34
+21        android:allowBackup="true"
+21-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:9:9-35
+22        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+22-->[androidx.core:core:1.18.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\b3a0074eb23613c92b41c9b058c8ff90\transformed\core-1.18.0\AndroidManifest.xml:28:18-86
+23        android:dataExtractionRules="@xml/data_extraction_rules"
+23-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:10:9-65
+24        android:debuggable="true"
+25        android:extractNativeLibs="false"
+25-->INJECTED
+26        android:fullBackupContent="@xml/backup_rules"
+26-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:11:9-54
+27        android:icon="@mipmap/ic_launcher"
+27-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:12:9-43
+28        android:label="@string/app_name"
+28-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:13:9-41
+29        android:roundIcon="@mipmap/ic_launcher_round"
+29-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:14:9-54
+30        android:supportsRtl="true"
+30-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:15:9-35
+31        android:theme="@style/Theme.LensPulse" >
+31-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:16:9-47
+32        <activity
+32-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:17:9-25:20
+33            android:name="com.ravi.lenspulse.sample.SplashActivity"
+33-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:18:13-43
+34            android:exported="true" >
+34-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:19:13-36
+35            <intent-filter>
+35-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:20:13-24:29
+36                <action android:name="android.intent.action.MAIN" />
+36-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:21:17-69
+36-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:21:25-66
+37
+38                <category android:name="android.intent.category.LAUNCHER" />
+38-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:23:17-77
+38-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:23:27-74
+39            </intent-filter>
+40        </activity>
+41        <activity
+41-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:26:9-29:58
+42            android:name="com.ravi.lenspulse.sample.MainActivity"
+42-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:27:13-41
+43            android:exported="false"
+43-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:28:13-37
+44            android:windowSoftInputMode="adjustResize" />
+44-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:29:13-55
+45        <activity
+45-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:30:9-32:40
+46            android:name="com.ravi.lenspulse.sample.OnboardingActivity"
+46-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:31:13-47
+47            android:exported="false" />
+47-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:32:13-37
+48        <activity
+48-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:33:9-35:40
+49            android:name="com.ravi.lenspulse.sample.CheckoutActivity"
+49-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:34:13-45
+50            android:exported="false" />
+50-->D:\add_ons\projects\me\LensPulse\app\src\main\AndroidManifest.xml:35:13-37
+51        <activity
+51-->[:lenspulse] D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:8:9-15:58
+52            android:name="com.ravi.lenspulse.ui.LensPulseActivity"
+52-->[:lenspulse] D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:9:13-67
+53            android:exported="false"
+53-->[:lenspulse] D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:10:13-37
+54            android:label="LensPulse"
+54-->[:lenspulse] D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:11:13-38
+55            android:launchMode="singleTask"
+55-->[:lenspulse] D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:12:13-44
+56            android:taskAffinity="com.ravi.lenspulse.sample.lenspulse"
+56-->[:lenspulse] D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:13:13-62
+57            android:theme="@style/LpTheme"
+57-->[:lenspulse] D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:14:13-43
+58            android:windowSoftInputMode="adjustResize" />
+58-->[:lenspulse] D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:15:13-55
+59
+60        <provider
+60-->[:lenspulse] D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:17:9-25:20
+61            android:name="com.ravi.lenspulse.ui.share.LensPulseFileProvider"
+61-->[:lenspulse] D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:18:13-77
+62            android:authorities="com.ravi.lenspulse.sample.lenspulse.files"
+62-->[:lenspulse] D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:19:13-67
+63            android:exported="false"
+63-->[:lenspulse] D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:20:13-37
+64            android:grantUriPermissions="true" >
+64-->[:lenspulse] D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:21:13-47
+65            <meta-data
+65-->[:lenspulse] D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:22:13-24:57
+66                android:name="android.support.FILE_PROVIDER_PATHS"
+66-->[:lenspulse] D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:23:17-67
+67                android:resource="@xml/lp_file_paths" />
+67-->[:lenspulse] D:\add_ons\projects\me\LensPulse\lenspulse\build\intermediates\merged_manifest\debug\processDebugManifest\AndroidManifest.xml:24:17-54
+68        </provider>
+69        <provider
+69-->[androidx.emoji2:emoji2:1.3.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\6af306291a89533fffc9693bc4174d7f\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+70            android:name="androidx.startup.InitializationProvider"
+70-->[androidx.emoji2:emoji2:1.3.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\6af306291a89533fffc9693bc4174d7f\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+71            android:authorities="com.ravi.lenspulse.sample.androidx-startup"
+71-->[androidx.emoji2:emoji2:1.3.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\6af306291a89533fffc9693bc4174d7f\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+72            android:exported="false" >
+72-->[androidx.emoji2:emoji2:1.3.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\6af306291a89533fffc9693bc4174d7f\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+73            <meta-data
+73-->[androidx.emoji2:emoji2:1.3.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\6af306291a89533fffc9693bc4174d7f\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+74                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+74-->[androidx.emoji2:emoji2:1.3.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\6af306291a89533fffc9693bc4174d7f\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+75                android:value="androidx.startup" />
+75-->[androidx.emoji2:emoji2:1.3.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\6af306291a89533fffc9693bc4174d7f\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+76            <meta-data
+76-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\pc\.gradle\caches\9.6.0\transforms\8fb9aa41a95d51fd6aefe26f1ff0aae7\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:29:13-31:52
+77                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+77-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\pc\.gradle\caches\9.6.0\transforms\8fb9aa41a95d51fd6aefe26f1ff0aae7\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:30:17-78
+78                android:value="androidx.startup" />
+78-->[androidx.lifecycle:lifecycle-process:2.9.4] C:\Users\pc\.gradle\caches\9.6.0\transforms\8fb9aa41a95d51fd6aefe26f1ff0aae7\transformed\lifecycle-process-2.9.4\AndroidManifest.xml:31:17-49
+79            <meta-data
+79-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
+80                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+80-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
+81                android:value="androidx.startup" />
+81-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
+82        </provider>
+83
+84        <receiver
+84-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
+85            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+85-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
+86            android:directBootAware="false"
+86-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
+87            android:enabled="true"
+87-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
+88            android:exported="true"
+88-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
+89            android:permission="android.permission.DUMP" >
+89-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
+90            <intent-filter>
+90-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
+91                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+91-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
+91-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
+92            </intent-filter>
+93            <intent-filter>
+93-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
+94                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+94-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
+94-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
+95            </intent-filter>
+96            <intent-filter>
+96-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
+97                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+97-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
+97-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
+98            </intent-filter>
+99            <intent-filter>
+99-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
+100                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+100-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
+100-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\pc\.gradle\caches\9.6.0\transforms\350b9278d0537ef18c07794db7c42d12\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
+101            </intent-filter>
+102        </receiver>
+103    </application>
+104
+105</manifest>

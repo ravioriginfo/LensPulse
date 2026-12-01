@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ravi.lenspulse.AvailabilityTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-01T05:16:03.775Z" hostname="DESKTOP-D78RCIT" time="0.027">
+  <properties/>
+  <testcase name="switchOffDisablesEverywhere" classname="com.ravi.lenspulse.AvailabilityTest" time="0.007"/>
+  <testcase name="neverWins" classname="com.ravi.lenspulse.AvailabilityTest" time="0.0"/>
+  <testcase name="switchOnRunsRegardlessOfAvailability" classname="com.ravi.lenspulse.AvailabilityTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

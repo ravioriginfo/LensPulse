@@ -1,0 +1,9 @@
+com.ravi.lenspulse.noop.lenspulse-noop-pngs-0 D:\add_ons\projects\me\LensPulse\lenspulse-noop\build\generated\res\pngs\debug
+com.ravi.lenspulse.noop.lenspulse-noop-updated_navigation_xml-1 D:\add_ons\projects\me\LensPulse\lenspulse-noop\build\generated\updated_navigation_xml\debug
+com.ravi.lenspulse.noop.lenspulse-noop-mergeDebugResources-2 D:\add_ons\projects\me\LensPulse\lenspulse-noop\build\intermediates\incremental\debug\mergeDebugResources\merged.dir
+com.ravi.lenspulse.noop.lenspulse-noop-mergeDebugResources-3 D:\add_ons\projects\me\LensPulse\lenspulse-noop\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir
+com.ravi.lenspulse.noop.lenspulse-noop-debug-4 D:\add_ons\projects\me\LensPulse\lenspulse-noop\build\intermediates\merged_res\debug\mergeDebugResources
+com.ravi.lenspulse.noop.lenspulse-noop-debug-5 D:\add_ons\projects\me\LensPulse\lenspulse-noop\build\intermediates\packaged_res\debug\packageDebugResources
+com.ravi.lenspulse.noop.lenspulse-noop-debug-6 D:\add_ons\projects\me\LensPulse\lenspulse-noop\src\debug\res
+com.ravi.lenspulse.noop.lenspulse-noop-main-7 D:\add_ons\projects\me\LensPulse\lenspulse-noop\src\main\res
+gradleHome-0 C:\Users\pc\.gradle

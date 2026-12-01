@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.ravi.lenspulse-release-40:/layout-sw600dp-v13/mtrl_layout_snackbar.xml",
+        "source": "com.ravi.lenspulse-material-1.14.0-8:/layout-sw600dp-v13/mtrl_layout_snackbar.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse-release-40:/layout-sw600dp-v13/design_layout_snackbar.xml",
+        "source": "com.ravi.lenspulse-material-1.14.0-8:/layout-sw600dp-v13/design_layout_snackbar.xml"
+    }
+]

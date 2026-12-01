@@ -1,0 +1,14 @@
+@@ SampleApp.onCreate	SampleApp.kt	13
+|override fun onCreate() {
+|    super.onCreate()
+|    // The whole integration: one call, as early as possible.
+|    LensPulse.install(
+|        this,
+|        LensPulseConfig.Builder()
+|            .availability(LensPulseAvailability.ALWAYS) // runs only when LensPulseSwitch.ENABLE_CODE_LENSPULSE = true
+|            .logcatMinLevel(Log.VERBOSE)
+|            .shakeToToggle(true)
+|            .build(),
+|    )
+|    Log.i("SampleApp", "Application created")
+|}

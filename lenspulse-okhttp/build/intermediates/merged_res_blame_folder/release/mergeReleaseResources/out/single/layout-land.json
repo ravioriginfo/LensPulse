@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/layout-land/material_timepicker.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-material-1.14.0-8:/layout-land/material_timepicker.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/layout-land/material_clock_period_toggle_land.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-material-1.14.0-8:/layout-land/material_clock_period_toggle_land.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-release-40:/layout-land/mtrl_picker_header_dialog.xml",
+        "source": "com.ravi.lenspulse.okhttp.lenspulse-okhttp-material-1.14.0-8:/layout-land/mtrl_picker_header_dialog.xml"
+    }
+]

@@ -1,0 +1,315 @@
+C:\Users\pc\.gradle\caches\9.6.0\transforms\e4b31af0ae121436e53233860ad5aa2d\transformed\lifecycle-runtime-release\jars\lint.jar: Warning: Library lint checks reference invalid APIs; these checks will be skipped!
+
+Lint found an issue registry (androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry)
+which contains some references to invalid API:
+org.jetbrains.kotlin.asJava.elements.KtLightModifierList#getKotlinOrigin(): org.jetbrains.kotlin.psi.KtModifierList
+(Referenced from androidx/lifecycle/lint/LifecycleWhenChecksKt.class)
+
+Therefore, this lint check library is not included
+in analysis. This affects the following lint checks:
+UnsafeLifecycleWhenUsage,RepeatOnLifecycleWrongUsage
+
+To use this lint check, upgrade to a more recent version
+of the library. [ObsoleteLintCustomCheck]
+
+   Explanation for issues of type "ObsoleteLintCustomCheck":
+   Lint can be extended with "custom checks": additional checks implemented by
+   developers and libraries to for example enforce specific API usages
+   required by a library or a company coding style guideline.
+
+   The Lint APIs are not yet stable, so these checks may either cause a
+   performance degradation, or stop working, or provide wrong results.
+
+   This warning flags custom lint checks that are found to be using obsolete
+   APIs and will need to be updated to run in the current lint environment.
+
+   It may also flag issues found to be using a newer version of the API,
+   meaning that you need to use a newer version of lint (or Android Studio or
+   Gradle plugin etc) to work with these checks.
+
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\tracker\TouchTracker.kt:145: Warning: Reflective access to mListenerInfo, which is not part of the public SDK and therefore likely to change in future Android releases [DiscouragedPrivateApi]
+            val infoField = View::class.java.getDeclaredField("mListenerInfo").apply { isAccessible = true }
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DiscouragedPrivateApi":
+   Usage of restricted non-SDK interface may throw an exception at runtime.
+   Accessing non-SDK methods or fields through reflection has a high
+   likelihood to break your app between versions, and is being restricted to
+   facilitate future app compatibility.
+
+   https://developer.android.com/preview/restrictions-non-sdk-interfaces
+
+D:\add_ons\projects\me\LensPulse\lenspulse\build.gradle.kts:9: Warning: A newer version of compileSdk than 36 is available: 37 [GradleDependency]
+        version = release(36)
+                  ~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\bubble\BubbleController.kt:640: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+        c.drawPath(android.graphics.Path().apply {
+                   ~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\bubble\BubbleController.kt:683: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+        val shader = android.graphics.LinearGradient(0f, 0f, 0f, height.toFloat(),
+                     ^
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\LensPanel.kt:182: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+            c.drawPath(android.graphics.Path().apply {
+                       ~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DrawAllocation":
+   You should avoid allocating objects during a drawing or layout operation.
+   These are called frequently, so a smooth UI can be interrupted by garbage
+   collection pauses caused by the object allocations.
+
+   The way this is generally handled is to allocate the needed objects up
+   front and to reuse them for each drawing operation.
+
+   Some methods allocate memory on your behalf (such as Bitmap.create), and
+   these should be handled in the same way.
+
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\bubble\BubbleController.kt:59: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        prefs.edit().putBoolean(KEY_HIDDEN, h).apply()
+        ~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\bubble\BubbleController.kt:276: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            prefs.edit().putInt(KEY_PX, lp.x).putInt(KEY_PY, lp.y)
+            ~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\bubble\BubbleController.kt:545: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            prefs.edit().putInt(KEY_X, toX).putInt(KEY_Y, toY).apply()
+            ~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\detail\DetailSheet.kt:138: Warning: Use the KTX extension function ViewGroup.isNotEmpty instead? [UseKtx]
+            if (box.childCount > 0) body.addView(box, ui.lp(match = true).apply { topMargin = ui.dp(12) })
+                ~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\tracker\ExitReasonTracker.kt:22: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        prefs.edit().putLong(KEY, infos.maxOf { it.timestamp }).apply()
+        ~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\InsightsScreen.kt:132: Warning: Use the KTX extension function ViewGroup.isNotEmpty instead? [UseKtx]
+                if (row.childCount > 0) leftMargin = ui.dp(8)
+                    ~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\core\LensPulseRuntime.kt:89: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        prefs.edit().putBoolean(KEY_ENABLED, value).apply()
+        ~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\LiveCodeView.kt:361: Warning: Use the KTX extension function Int.toDrawable instead? [UseKtx]
+        private val flashOverlay = android.graphics.drawable.ColorDrawable(0)
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseKtx":
+   The Android KTX libraries decorates the Android platform SDK as well as
+   various libraries with more convenient extension functions available from
+   Kotlin, allowing you to use default parameters, named parameters, and
+   more.
+
+   Available options:
+
+   **remove-defaults** (default is true):
+   Whether to skip arguments that match the defaults provided by the extension.
+
+   Extensions often provide default values for some of the parameters. For example:
+   ```kotlin
+   fun Path.readLines(charset: Charset = Charsets.UTF_8): List<String> { return Files.readAllLines(this, charset) }
+   ```
+   This lint check will by default automatically omit parameters that match the default, so if your code was calling
+
+   ```kotlin
+   Files.readAllLines(file, Charset.UTF_8)
+   ```
+   lint would replace this with
+   ```kotlin
+   file.readLines()
+   ```
+   rather than
+
+   ```kotlin
+   file.readLines(Charset.UTF_8
+   ```
+   You can turn this behavior off using this option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="remove-defaults" value="true" />
+       </issue>
+   </lint>
+   ```
+
+   **require-present** (default is true):
+   Whether to only offer extensions already available.
+
+   This option lets you only have lint suggest extension replacements if those extensions are already available on the class path (in other words, you're already depending on the library containing the extension method.)
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="require-present" value="true" />
+       </issue>
+   </lint>
+   ```
+
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\bubble\BubbleController.kt:193: Warning: Custom view `BubbleView` has setOnTouchListener called on it but does not override performClick [ClickableViewAccessibility]
+        view.setOnTouchListener(DragListener(activity, wm, view, lp, ui))
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\LensPanel.kt:195: Warning: onTouch lambda should call View#performClick when a click is detected [ClickableViewAccessibility]
+        v.setOnTouchListener { _, e ->
+                             ^
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\LensPanel.kt:234: Warning: onTouch lambda should call View#performClick when a click is detected [ClickableViewAccessibility]
+        setOnTouchListener { _, e ->
+                           ^
+
+   Explanation for issues of type "ClickableViewAccessibility":
+   If a View that overrides onTouchEvent or uses an OnTouchListener does not
+   also implement performClick and call it when clicks are detected, the View
+   may not handle accessibility actions properly. Logic handling the click
+   actions should ideally be placed in View#performClick as some accessibility
+   services invoke performClick when a click action should occur.
+
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\widget\CodeGlimpse.kt:112: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        title.text = "fun " + CodeIndex.methodOf(node?.name ?: snippet.key) + "()"
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\widget\CodeGlimpse.kt:112: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        title.text = "fun " + CodeIndex.methodOf(node?.name ?: snippet.key) + "()"
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\widget\CodeGlimpse.kt:112: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        title.text = "fun " + CodeIndex.methodOf(node?.name ?: snippet.key) + "()"
+                      ~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\widget\CodeGlimpse.kt:172: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                        status.text = "line ${snippet.line + idx} → ${CodeIndex.methodOf(c.name)}() · ${label(c)}"
+                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\widget\CodeGlimpse.kt:172: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                        status.text = "line ${snippet.line + idx} → ${CodeIndex.methodOf(c.name)}() · ${label(c)}"
+                                              ~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\widget\CodeGlimpse.kt:172: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                        status.text = "line ${snippet.line + idx} → ${CodeIndex.methodOf(c.name)}() · ${label(c)}"
+                                       ~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\CodeMapView.kt:235: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            meta.text = "×${c.calls}  ${Format.durationUs(c.totalUs)}"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\CodeMapView.kt:272: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            dur.text = (if (m.calls > 1) "×${m.calls}  " else "") + Format.durationUs(m.avgUs)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\FlowScreen.kt:329: Warning: Number formatting does not take into account locale settings. Consider using String.format instead. [SetTextI18n]
+            num.text = c.index.toString()
+                       ~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\FlowScreen.kt:496: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            name.text = (if (r.depth == 0) "" else "└ ") + shown + "()" +
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\FlowScreen.kt:496: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            name.text = (if (r.depth == 0) "" else "└ ") + shown + "()" +
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\FlowScreen.kt:496: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            name.text = (if (r.depth == 0) "" else "└ ") + shown + "()" +
+                        ^
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\FlowScreen.kt:501: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            dur.text = (if (n.count > 1) "×${n.count}  " else "") + Format.durationUs(n.durUs)
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\LensPanel.kt:336: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            title.text = "Live session"
+                          ~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\LensPanel.kt:337: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            subtitle.text = "● ${Format.duration(d.now - d.session.startTime)} · ${Format.count(d.entries.size)} events · ${d.session.device}"
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\LensPanel.kt:337: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            subtitle.text = "● ${Format.duration(d.now - d.session.startTime)} · ${Format.count(d.entries.size)} events · ${d.session.device}"
+                                                                                                                ~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\LensPanel.kt:341: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            subtitle.text = (if (d.session.crashed) "Crashed · " else "") +
+                            ^
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\LensPanel.kt:342: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                "${Format.duration(d.session.durationMs)} · ${Format.count(d.entries.size)} events · ${d.session.appVersion}"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\LensPanel.kt:342: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                "${Format.duration(d.session.durationMs)} · ${Format.count(d.entries.size)} events · ${d.session.appVersion}"
+                                                                                           ~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\LiveCodeView.kt:180: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            live.text = "◼ RECORDED"
+                         ~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\LiveCodeView.kt:183: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            live.text = "● LIVE"
+                         ~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\NetworkScreen.kt:70: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        summary.text = "${all.size} calls · $failed failed"
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\NetworkScreen.kt:70: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        summary.text = "${all.size} calls · $failed failed"
+                                   ~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\NetworkScreen.kt:70: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        summary.text = "${all.size} calls · $failed failed"
+                                                   ~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\SessionsScreen.kt:87: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            meta.text = "${Format.duration(s.durationMs)}  ·  ${s.appVersion}  ·  ${s.device}"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\SessionsScreen.kt:88: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            counts.text = "${Format.count(s.entryCount)} ev" + if (s.errorCount > 0) " · ${s.errorCount} err" else ""
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\SessionsScreen.kt:88: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            counts.text = "${Format.count(s.entryCount)} ev" + if (s.errorCount > 0) " · ${s.errorCount} err" else ""
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\SessionsScreen.kt:88: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            counts.text = "${Format.count(s.entryCount)} ev" + if (s.errorCount > 0) " · ${s.errorCount} err" else ""
+                                                        ~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\SessionsScreen.kt:92: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                live -> { badge.text = "LIVE"; badge.setTextColor(ui.ok); badge.background = ui.rounded(ui.tint(ui.ok, 0.13f), 6) }
+                                        ~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\SessionsScreen.kt:93: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                s.crashed -> { badge.text = "CRASH"; badge.setTextColor(ui.error); badge.background = ui.rounded(ui.tint(ui.error, 0.13f), 6) }
+                                             ~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\SessionsScreen.kt:94: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                else -> { badge.text = "OPEN"; badge.setTextColor(ui.accent); badge.background = ui.rounded(ui.tint(ui.accent, 0.13f), 6) }
+                                        ~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\TimelineScreen.kt:235: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                newPill.text = "↓  ${shown.size - before} new"
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\java\com\ravi\lenspulse\ui\screens\TimelineScreen.kt:235: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                newPill.text = "↓  ${shown.size - before} new"
+                                                         ~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\res\menu\lp_tabs.xml:3: Warning: Hardcoded string "Flow", should use @string resource [HardcodedText]
+    <item android:id="@+id/lp_tab_flow" android:icon="@drawable/lp_ic_flow" android:title="Flow" />
+                                                                            ~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\res\menu\lp_tabs.xml:4: Warning: Hardcoded string "Timeline", should use @string resource [HardcodedText]
+    <item android:id="@+id/lp_tab_timeline" android:icon="@drawable/lp_ic_timeline" android:title="Timeline" />
+                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\res\menu\lp_tabs.xml:5: Warning: Hardcoded string "Network", should use @string resource [HardcodedText]
+    <item android:id="@+id/lp_tab_network" android:icon="@drawable/lp_ic_network" android:title="Network" />
+                                                                                  ~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\res\menu\lp_tabs.xml:6: Warning: Hardcoded string "Sessions", should use @string resource [HardcodedText]
+    <item android:id="@+id/lp_tab_sessions" android:icon="@drawable/lp_ic_sessions" android:title="Sessions" />
+                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~
+D:\add_ons\projects\me\LensPulse\lenspulse\src\main\res\menu\lp_tabs.xml:7: Warning: Hardcoded string "Insights", should use @string resource [HardcodedText]
+    <item android:id="@+id/lp_tab_insights" android:icon="@drawable/lp_ic_insights" android:title="Insights" />
+                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardcodedText":
+   Hardcoding text attributes directly in layout files is bad for several
+   reasons:
+
+   * When creating configuration variations (for example for landscape or
+   portrait) you have to repeat the actual text (and keep it up to date when
+   making changes)
+
+   * The application cannot be translated to other languages by just adding
+   new translations for existing string resources.
+
+   There are quickfixes to automatically extract this hardcoded string into a
+   resource lookup.
+
+0 errors, 55 warnings

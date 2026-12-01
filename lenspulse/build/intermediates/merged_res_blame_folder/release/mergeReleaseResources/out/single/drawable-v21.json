@@ -1,0 +1,22 @@
+[
+    {
+        "merged": "com.ravi.lenspulse-release-40:/drawable-v21/abc_dialog_material_background.xml",
+        "source": "com.ravi.lenspulse-appcompat-1.8.0-32:/drawable-v21/abc_dialog_material_background.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse-release-40:/drawable-v21/abc_btn_colored_material.xml",
+        "source": "com.ravi.lenspulse-appcompat-1.8.0-32:/drawable-v21/abc_btn_colored_material.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse-release-40:/drawable-v21/abc_list_divider_material.xml",
+        "source": "com.ravi.lenspulse-appcompat-1.8.0-32:/drawable-v21/abc_list_divider_material.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse-release-40:/drawable-v21/abc_action_bar_item_background_material.xml",
+        "source": "com.ravi.lenspulse-appcompat-1.8.0-32:/drawable-v21/abc_action_bar_item_background_material.xml"
+    },
+    {
+        "merged": "com.ravi.lenspulse-release-40:/drawable-v21/abc_edit_text_material.xml",
+        "source": "com.ravi.lenspulse-appcompat-1.8.0-32:/drawable-v21/abc_edit_text_material.xml"
+    }
+]

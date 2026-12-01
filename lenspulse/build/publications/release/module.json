@@ -1,0 +1,145 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.ravi.lenspulse",
+    "module": "lenspulse",
+    "version": "0.1.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "lenspulse-0.1.1.aar",
+          "url": "lenspulse-0.1.1.aar",
+          "size": 610041,
+          "sha512": "f6ba22397fcaa6641972b150d71e0fcda05d0a1894db7b48eef38741a6d8430e9fa7b9f345ca1c74539668169bb2ace348d19eb3c7522213e4912f7c3de792b9",
+          "sha256": "cd3cebb20e906ab0cbfbf03b9a0722d09f79d4183c180e62a1b6a7a6beea0005",
+          "sha1": "f2a8f875e60920fd7a2de6b4cf1613fc174130cc",
+          "md5": "3bddea7a245df9cdb072df68c993f354"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "androidx.core",
+          "module": "core-ktx",
+          "version": {
+            "requires": "1.19.1"
+          }
+        },
+        {
+          "group": "androidx.appcompat",
+          "module": "appcompat",
+          "version": {
+            "requires": "1.8.0"
+          }
+        },
+        {
+          "group": "androidx.fragment",
+          "module": "fragment-ktx",
+          "version": {
+            "requires": "1.8.9"
+          }
+        },
+        {
+          "group": "androidx.recyclerview",
+          "module": "recyclerview",
+          "version": {
+            "requires": "1.4.0"
+          }
+        },
+        {
+          "group": "androidx.lifecycle",
+          "module": "lifecycle-process",
+          "version": {
+            "requires": "2.9.4"
+          }
+        },
+        {
+          "group": "com.google.android.material",
+          "module": "material",
+          "version": {
+            "requires": "1.14.0"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlinx",
+          "module": "kotlinx-coroutines-android",
+          "version": {
+            "requires": "1.10.2"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.10"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "lenspulse-0.1.1.aar",
+          "url": "lenspulse-0.1.1.aar",
+          "size": 610041,
+          "sha512": "f6ba22397fcaa6641972b150d71e0fcda05d0a1894db7b48eef38741a6d8430e9fa7b9f345ca1c74539668169bb2ace348d19eb3c7522213e4912f7c3de792b9",
+          "sha256": "cd3cebb20e906ab0cbfbf03b9a0722d09f79d4183c180e62a1b6a7a6beea0005",
+          "sha1": "f2a8f875e60920fd7a2de6b4cf1613fc174130cc",
+          "md5": "3bddea7a245df9cdb072df68c993f354"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "lenspulse-0.1.1-sources.jar",
+          "url": "lenspulse-0.1.1-sources.jar",
+          "size": 110996,
+          "sha512": "30f444e278153522b60100851836e13ca1331f71a23f9772a51e7fabca6058f7d94b103c819b7b47252a0c7a87dcf4b7fa4b9342f01e2efbff702590ff0bba3d",
+          "sha256": "ca8034ddf06210903872a25d5677bad3a5529917ef789a1a1427d7b06379e1ff",
+          "sha1": "be0419dc024aa3f288550dc955fb0471b86be19e",
+          "md5": "2ff7de5f6b3806cc4c1dee450654d629"
+        }
+      ]
+    }
+  ]
+}

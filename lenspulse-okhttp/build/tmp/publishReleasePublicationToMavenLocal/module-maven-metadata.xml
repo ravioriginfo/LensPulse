@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <groupId>com.github.jptest.LensPulse</groupId>
+  <artifactId>lenspulse-okhttp</artifactId>
+  <versioning>
+    <latest>0.1.1-jp</latest>
+    <release>0.1.1-jp</release>
+    <versions>
+      <version>0.1.1-jp</version>
+    </versions>
+    <lastUpdated>20261130103014</lastUpdated>
+  </versioning>
+</metadata>

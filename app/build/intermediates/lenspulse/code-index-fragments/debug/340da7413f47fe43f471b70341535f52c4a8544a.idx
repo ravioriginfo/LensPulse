@@ -1,0 +1,40 @@
+@@ CheckoutActivity.onCreate	CheckoutActivity.kt	19
+|override fun onCreate(savedInstanceState: Bundle?) {
+|    super.onCreate(savedInstanceState)
+|    setContentView(FrameLayout(this).apply { id = R.id.checkout_container })
+|    if (savedInstanceState == null) {
+|        supportFragmentManager.beginTransaction().replace(R.id.checkout_container, AddressFragment()).commit()
+|    }
+|}
+@@ AddressFragment.onCreateView	CheckoutActivity.kt	29
+|override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, s: Bundle?): View =
+|    page("Shipping address", "Continue to payment", R.id.btn_continue) { continueToPayment() }
+@@ AddressFragment.continueToPayment	CheckoutActivity.kt	32
+|private fun continueToPayment() {
+|    Log.i("Checkout", "address confirmed")
+|    parentFragmentManager.beginTransaction()
+|        .replace(R.id.checkout_container, PaymentFragment())
+|        .addToBackStack(null)
+|        .commit()
+|}
+@@ PaymentFragment.onCreateView	CheckoutActivity.kt	42
+|override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, s: Bundle?): View =
+|    page("Payment", "Pay now", R.id.btn_pay) { pay() }
+@@ PaymentFragment.pay	CheckoutActivity.kt	45
+|private fun pay() {
+|    LensPulse.stage("payment_submitted")
+|    Log.i("Checkout", "payment submitted")
+|    requireActivity().finish()
+|}
+@@ CheckoutActivityKt.page	CheckoutActivity.kt	52
+|private fun Fragment.page(title: String, action: String, buttonId: Int, onClick: () -> Unit): View =
+|    LinearLayout(requireContext()).apply {
+|        orientation = LinearLayout.VERTICAL
+|        gravity = Gravity.CENTER
+|        addView(TextView(context).apply { text = title; textSize = 22f })
+|        addView(Button(context).apply {
+|            id = buttonId
+|            text = action
+|            setOnClickListener { onClick() }
+|        })
+|    }

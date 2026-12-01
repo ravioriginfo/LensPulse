@@ -1,0 +1,2771 @@
+{
+    "$schema" : "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+    "version" : "2.1.0",
+    "runs" : [
+        {
+            "tool": {
+                "driver": {
+                    "name": "Android Lint",
+                    "fullName": "Android Lint (in gradle)",
+                    "version": "9.5.3",
+                    "semanticVersion": "9.5.3",
+                    "organization": "Google",
+                    "informationUri": "https://developer.android.com/studio/write/lint",
+                    "fullDescription": {
+                        "text": "Static analysis originally for Android source code but now performing general analysis"
+                    },
+                    "language": "en-US",
+                    "rules": [
+                        {
+                            "id": "ClickableViewAccessibility",
+                            "shortDescription": {
+                                "text": "Accessibility in Custom Views"
+                            },
+                            "fullDescription": {
+                                "text": "If a View that overrides onTouchEvent or uses an OnTouchListener does not also implement performClick and call it when clicks are detected, the View may not handle accessibility actions properly. Logic handling the click actions should ideally be placed in View#performClick as some accessibility services invoke performClick when a click action should occur.",
+                                "markdown": "If a `View` that overrides `onTouchEvent` or uses an `OnTouchListener` does not also implement `performClick` and call it when clicks are detected, the `View` may not handle accessibility actions properly. Logic handling the click actions should ideally be placed in `View#performClick` as some accessibility services invoke `performClick` when a click action should occur."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 50
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Accessibility"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "DiscouragedPrivateApi",
+                            "shortDescription": {
+                                "text": "Using Discouraged Private API"
+                            },
+                            "fullDescription": {
+                                "text": "Usage of restricted non-SDK interface may throw an exception at runtime. Accessing non-SDK methods or fields through reflection has a high likelihood to break your app between versions, and is being restricted to facilitate future app compatibility."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 50
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Correctness"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "DrawAllocation",
+                            "shortDescription": {
+                                "text": "Memory allocations within drawing code"
+                            },
+                            "fullDescription": {
+                                "text": "You should avoid allocating objects during a drawing or layout operation. These are called frequently, so a smooth UI can be interrupted by garbage collection pauses caused by the object allocations.\n\nThe way this is generally handled is to allocate the needed objects up front and to reuse them for each drawing operation.\n\nSome methods allocate memory on your behalf (such as Bitmap.create), and these should be handled in the same way.",
+                                "markdown": "You should avoid allocating objects during a drawing or layout operation. These are called frequently, so a smooth UI can be interrupted by garbage collection pauses caused by the object allocations.\n\nThe way this is generally handled is to allocate the needed objects up front and to reuse them for each drawing operation.\n\nSome methods allocate memory on your behalf (such as `Bitmap.create`), and these should be handled in the same way."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 20
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Performance"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "GradleDependency",
+                            "shortDescription": {
+                                "text": "Obsolete Gradle Dependency"
+                            },
+                            "fullDescription": {
+                                "text": "This detector looks for usages of libraries where the version you are using is not the current stable release. Using older versions is fine, and there are cases where you deliberately want to stick with an older version. However, you may simply not be aware that a more recent version is available, and that is what this lint check helps find."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 70
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Correctness"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "HardcodedText",
+                            "shortDescription": {
+                                "text": "Hardcoded text"
+                            },
+                            "fullDescription": {
+                                "text": "Hardcoding text attributes directly in layout files is bad for several reasons:\n\n* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)\n\n* The application cannot be translated to other languages by just adding new translations for existing string resources.\n\nThere are quickfixes to automatically extract this hardcoded string into a resource lookup."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 60
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Internationalization"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "ObsoleteLintCustomCheck",
+                            "shortDescription": {
+                                "text": "Obsolete custom lint check"
+                            },
+                            "fullDescription": {
+                                "text": "Lint can be extended with \"custom checks\": additional checks implemented by developers and libraries to for example enforce specific API usages required by a library or a company coding style guideline.\n\nThe Lint APIs are not yet stable, so these checks may either cause a performance degradation, or stop working, or provide wrong results.\n\nThis warning flags custom lint checks that are found to be using obsolete APIs and will need to be updated to run in the current lint environment.\n\nIt may also flag issues found to be using a newer version of the API, meaning that you need to use a newer version of lint (or Android Studio or Gradle plugin etc) to work with these checks.",
+                                "markdown": "Lint can be extended with \"custom checks\": additional checks implemented by developers and libraries to for example enforce specific API usages required by a library or a company coding style guideline.\n\nThe Lint APIs are not yet stable, so these checks may either cause a performance degradation, or stop working, or provide wrong results.\n\nThis warning flags custom lint checks that are found to be using obsolete APIs and will need to be updated to run in the current lint environment.\n\nIt may also flag issues found to be using a **newer** version of the API, meaning that you need to use a newer version of lint (or Android Studio or Gradle plugin etc) to work with these checks."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 10
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Lint"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "SetTextI18n",
+                            "shortDescription": {
+                                "text": "TextView Internationalization"
+                            },
+                            "fullDescription": {
+                                "text": "When calling TextView#setText\n* Never call Number#toString() to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using String#format with proper format specifications (%d or %f) instead.\n* Do not pass a string literal (e.g. \"Hello\") to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.\n* Do not build messages by concatenating text chunks. Such messages can not be properly translated.",
+                                "markdown": "When calling `TextView#setText`\n* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.\n* Do not pass a string literal (e.g. \"Hello\") to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.\n* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 50
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Internationalization"
+                                ]
+                            }
+                        },
+                        {
+                            "id": "UseKtx",
+                            "shortDescription": {
+                                "text": "Use KTX extension function"
+                            },
+                            "fullDescription": {
+                                "text": "The Android KTX libraries decorates the Android platform SDK as well as various libraries with more convenient extension functions available from Kotlin, allowing you to use default parameters, named parameters, and more."
+                            },
+                            "defaultConfiguration": {
+                                "level": "warning",
+                                "rank": 50
+                            },
+                            "properties": {
+                                "tags": [
+                                    "Productivity"
+                                ]
+                            }
+                        }
+                    ]
+                }
+            },
+            "originalUriBaseIds": {
+                "%SRCROOT%": {
+                    "uri": "file:///D:/add_ons/projects/me/LensPulse/"
+                },
+                "USER_HOME": {
+                    "uri": "file:///D:/add_ons/projects/me/LensPulse/"
+                }
+            },
+            "results": [
+                {
+                    "ruleId": "ObsoleteLintCustomCheck",
+                    "ruleIndex": 5,
+                    "message": {
+                        "text": "Library lint checks reference invalid APIs; these checks will be skipped!\n\nLint found an issue registry (androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry)\nwhich contains some references to invalid API:\norg.jetbrains.kotlin.asJava.elements.KtLightModifierList#getKotlinOrigin(): org.jetbrains.kotlin.psi.KtModifierList\n(Referenced from androidx/lifecycle/lint/LifecycleWhenChecksKt.class)\n\nTherefore, this lint check library is not included\nin analysis. This affects the following lint checks:\nUnsafeLifecycleWhenUsage,RepeatOnLifecycleWrongUsage\n\nTo use this lint check, upgrade to a more recent version\nof the library.",
+                        "markdown": "Library lint checks reference invalid APIs; these checks **will be skipped**!\n\nLint found an issue registry (`androidx.lifecycle.lint.LifecycleRuntimeIssueRegistry`)\nwhich contains some references to invalid API:\norg.jetbrains.kotlin.asJava.elements.KtLightModifierList#getKotlinOrigin(): org.jetbrains.kotlin.psi.KtModifierList\n(Referenced from androidx/lifecycle/lint/LifecycleWhenChecksKt.class)\n\nTherefore, this lint check library is **not** included\nin analysis. This affects the following lint checks:\n`UnsafeLifecycleWhenUsage`,`RepeatOnLifecycleWrongUsage`\n\nTo use this lint check, upgrade to a more recent version\nof the library."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "USER_HOME",
+                                    "uri": ".gradle/caches/9.6.0/transforms/e4b31af0ae121436e53233860ad5aa2d/transformed/lifecycle-runtime-release/jars/lint.jar"
+                                },
+                                "region": {
+                                    "byteOffset": 0
+                                }                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                    }
+                },
+                {
+                    "ruleId": "DiscouragedPrivateApi",
+                    "ruleIndex": 1,
+                    "message": {
+                        "text": "Reflective access to mListenerInfo, which is not part of the public SDK and therefore likely to change in future Android releases"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/tracker/TouchTracker.kt"
+                                },
+                                "region": {
+                                    "startLine": 145,
+                                    "startColumn": 29,
+                                    "endLine": 145,
+                                    "endColumn": 79,
+                                    "charOffset": 5922,
+                                    "charLength": 50,
+                                    "snippet": {
+                                        "text": "View::class.java.getDeclaredField(\"mListenerInfo\")"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 143,
+                                    "endLine": 148,
+                                    "snippet": {
+                                        "text": "        if (!reflectionWorks || !v.hasOnClickListeners()) return null\n        return try {\n            val infoField = View::class.java.getDeclaredField(\"mListenerInfo\").apply { isAccessible = true }\n            val info = infoField.get(v) ?: return null\n            val l = info.javaClass.getDeclaredField(\"mOnClickListener\").apply { isAccessible = true }.get(info)\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "85d7275a79da053f"
+                    }
+                },
+                {
+                    "ruleId": "GradleDependency",
+                    "ruleIndex": 3,
+                    "message": {
+                        "text": "A newer version of compileSdk than 36 is available: 37",
+                        "markdown": "A newer version of `compileSdk` than 36 is available: 37"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/build.gradle.kts"
+                                },
+                                "region": {
+                                    "startLine": 9,
+                                    "startColumn": 19,
+                                    "endLine": 9,
+                                    "endColumn": 30,
+                                    "charOffset": 155,
+                                    "charLength": 11,
+                                    "snippet": {
+                                        "text": "release(36)"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 7,
+                                    "endLine": 12,
+                                    "snippet": {
+                                        "text": "    namespace = \"com.ravi.lenspulse\"\n    compileSdk {\n        version = release(36)\n    }\n    defaultConfig {\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Set compileSdk to 37"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "lenspulse/build.gradle.kts"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 9,
+                                                "startColumn": 27,
+                                                "charOffset": 163,
+                                                "endLine": 9,
+                                                "endColumn": 29,
+                                                "charLength": 2
+                                            },
+                                            "insertedContent": {
+                                                "text": "37"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "e0194e6506f923d8"
+                    }
+                },
+                {
+                    "ruleId": "DrawAllocation",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/bubble/BubbleController.kt"
+                                },
+                                "region": {
+                                    "startLine": 640,
+                                    "startColumn": 20,
+                                    "endLine": 640,
+                                    "endColumn": 43,
+                                    "charOffset": 27510,
+                                    "charLength": 23,
+                                    "snippet": {
+                                        "text": "android.graphics.Path()"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 638,
+                                    "endLine": 643,
+                                    "snippet": {
+                                        "text": "        ring.strokeJoin = Paint.Join.ROUND\n        val s = r * 0.55f\n        c.drawPath(android.graphics.Path().apply {\n            moveTo(cx - s, cy)\n            lineTo(cx - s * 0.4f, cy)\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "cbd4f54cd57754c9"
+                    }
+                },
+                {
+                    "ruleId": "DrawAllocation",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/bubble/BubbleController.kt"
+                                },
+                                "region": {
+                                    "startLine": 683,
+                                    "startColumn": 22,
+                                    "endLine": 684,
+                                    "endColumn": 83,
+                                    "charOffset": 29054,
+                                    "charLength": 144,
+                                    "snippet": {
+                                        "text": "android.graphics.LinearGradient(0f, 0f, 0f, height.toFloat(),\n            0, ui.color(R.color.lp_scrim), android.graphics.Shader.TileMode.CLAMP)"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 681,
+                                    "endLine": 687,
+                                    "snippet": {
+                                        "text": "\n    override fun onDraw(c: Canvas) {\n        val shader = android.graphics.LinearGradient(0f, 0f, 0f, height.toFloat(),\n            0, ui.color(R.color.lp_scrim), android.graphics.Shader.TileMode.CLAMP)\n        paint.shader = shader\n        c.drawRect(0f, 0f, width.toFloat(), height.toFloat(), paint)\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "ac9e50eb5fa62fc6"
+                    }
+                },
+                {
+                    "ruleId": "DrawAllocation",
+                    "ruleIndex": 2,
+                    "message": {
+                        "text": "Avoid object allocations during draw/layout operations (preallocate and reuse instead)"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/LensPanel.kt"
+                                },
+                                "region": {
+                                    "startLine": 182,
+                                    "startColumn": 24,
+                                    "endLine": 182,
+                                    "endColumn": 47,
+                                    "charOffset": 7912,
+                                    "charLength": 23,
+                                    "snippet": {
+                                        "text": "android.graphics.Path()"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 180,
+                                    "endLine": 185,
+                                    "snippet": {
+                                        "text": "            p.strokeJoin = android.graphics.Paint.Join.ROUND\n            val s = r * 0.55f\n            c.drawPath(android.graphics.Path().apply {\n                moveTo(r - s, r); lineTo(r - s * 0.4f, r); lineTo(r - s * 0.15f, r - s * 0.6f)\n                lineTo(r + s * 0.15f, r + s * 0.6f); lineTo(r + s * 0.4f, r); lineTo(r + s, r)\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "34bd11721e53a48d"
+                    }
+                },
+                {
+                    "ruleId": "UseKtx",
+                    "ruleIndex": 7,
+                    "message": {
+                        "text": "Use the KTX extension function SharedPreferences.edit instead?",
+                        "markdown": "Use the KTX extension function `SharedPreferences.edit` instead?"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/bubble/BubbleController.kt"
+                                },
+                                "region": {
+                                    "startLine": 59,
+                                    "startColumn": 9,
+                                    "endLine": 59,
+                                    "endColumn": 21,
+                                    "charOffset": 2272,
+                                    "charLength": 12,
+                                    "snippet": {
+                                        "text": "prefs.edit()"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 57,
+                                    "endLine": 62,
+                                    "snippet": {
+                                        "text": "    fun setHidden(h: Boolean) {\n        hidden = h\n        prefs.edit().putBoolean(KEY_HIDDEN, h).apply()\n        main.post { refresh() }\n    }\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Replace with the edit extension function"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/bubble/BubbleController.kt"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 59,
+                                                "startColumn": 15,
+                                                "charOffset": 2278,
+                                                "endLine": 59,
+                                                "endColumn": 20,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "edit"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 59,
+                                                "startColumn": 20,
+                                                "charOffset": 2283,
+                                                "endLine": 59,
+                                                "endColumn": 21,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": " {"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 59,
+                                                "startColumn": 21,
+                                                "charOffset": 2284,
+                                                "endLine": 59,
+                                                "endColumn": 22,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": ""
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 59,
+                                                "startColumn": 47,
+                                                "charOffset": 2310,
+                                                "endLine": 59,
+                                                "endColumn": 55,
+                                                "charLength": 8
+                                            },
+                                            "insertedContent": {
+                                                "text": "}"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "f1801c443f97f97b"
+                    }
+                },
+                {
+                    "ruleId": "UseKtx",
+                    "ruleIndex": 7,
+                    "message": {
+                        "text": "Use the KTX extension function SharedPreferences.edit instead?",
+                        "markdown": "Use the KTX extension function `SharedPreferences.edit` instead?"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/bubble/BubbleController.kt"
+                                },
+                                "region": {
+                                    "startLine": 276,
+                                    "startColumn": 13,
+                                    "endLine": 276,
+                                    "endColumn": 25,
+                                    "charOffset": 11272,
+                                    "charLength": 12,
+                                    "snippet": {
+                                        "text": "prefs.edit()"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 274,
+                                    "endLine": 279,
+                                    "snippet": {
+                                        "text": "        fun save() {\n            st.x = lp.x; st.y = lp.y; st.w = lp.width; st.h = lp.height\n            prefs.edit().putInt(KEY_PX, lp.x).putInt(KEY_PY, lp.y)\n                .putInt(KEY_PW, lp.width).putInt(KEY_PH, lp.height).apply()\n        }\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Replace with the edit extension function"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/bubble/BubbleController.kt"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 276,
+                                                "startColumn": 19,
+                                                "charOffset": 11278,
+                                                "endLine": 276,
+                                                "endColumn": 24,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "edit"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 276,
+                                                "startColumn": 24,
+                                                "charOffset": 11283,
+                                                "endLine": 276,
+                                                "endColumn": 25,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": " {"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 276,
+                                                "startColumn": 25,
+                                                "charOffset": 11284,
+                                                "endLine": 276,
+                                                "endColumn": 26,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": ""
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 277,
+                                                "startColumn": 68,
+                                                "charOffset": 11394,
+                                                "endLine": 277,
+                                                "endColumn": 76,
+                                                "charLength": 8
+                                            },
+                                            "insertedContent": {
+                                                "text": "}"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "d77f6c202b0504fb"
+                    }
+                },
+                {
+                    "ruleId": "UseKtx",
+                    "ruleIndex": 7,
+                    "message": {
+                        "text": "Use the KTX extension function SharedPreferences.edit instead?",
+                        "markdown": "Use the KTX extension function `SharedPreferences.edit` instead?"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/bubble/BubbleController.kt"
+                                },
+                                "region": {
+                                    "startLine": 545,
+                                    "startColumn": 13,
+                                    "endLine": 545,
+                                    "endColumn": 25,
+                                    "charOffset": 23896,
+                                    "charLength": 12,
+                                    "snippet": {
+                                        "text": "prefs.edit()"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 543,
+                                    "endLine": 548,
+                                    "snippet": {
+                                        "text": "                start()\n            }\n            prefs.edit().putInt(KEY_X, toX).putInt(KEY_Y, toY).apply()\n        }\n\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Replace with the edit extension function"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/bubble/BubbleController.kt"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 545,
+                                                "startColumn": 19,
+                                                "charOffset": 23902,
+                                                "endLine": 545,
+                                                "endColumn": 24,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "edit"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 545,
+                                                "startColumn": 24,
+                                                "charOffset": 23907,
+                                                "endLine": 545,
+                                                "endColumn": 25,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": " {"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 545,
+                                                "startColumn": 25,
+                                                "charOffset": 23908,
+                                                "endLine": 545,
+                                                "endColumn": 26,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": ""
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 545,
+                                                "startColumn": 63,
+                                                "charOffset": 23946,
+                                                "endLine": 545,
+                                                "endColumn": 71,
+                                                "charLength": 8
+                                            },
+                                            "insertedContent": {
+                                                "text": "}"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "9b0579d374cd66f2"
+                    }
+                },
+                {
+                    "ruleId": "UseKtx",
+                    "ruleIndex": 7,
+                    "message": {
+                        "text": "Use the KTX extension function ViewGroup.isNotEmpty instead?",
+                        "markdown": "Use the KTX extension function `ViewGroup.isNotEmpty` instead?"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/detail/DetailSheet.kt"
+                                },
+                                "region": {
+                                    "startLine": 138,
+                                    "startColumn": 17,
+                                    "endLine": 138,
+                                    "endColumn": 35,
+                                    "charOffset": 6763,
+                                    "charLength": 18,
+                                    "snippet": {
+                                        "text": "box.childCount > 0"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 136,
+                                    "endLine": 141,
+                                    "snippet": {
+                                        "text": "                ).apply { setPadding(0, ui.dp(5), 0, ui.dp(5)) }, ui.lp(match = true))\n            }\n            if (box.childCount > 0) body.addView(box, ui.lp(match = true).apply { topMargin = ui.dp(12) })\n        }\n\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Replace with the isNotEmpty extension function"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/detail/DetailSheet.kt"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 138,
+                                                "startColumn": 17,
+                                                "charOffset": 6763,
+                                                "endLine": 138,
+                                                "endColumn": 35,
+                                                "charLength": 18
+                                            },
+                                            "insertedContent": {
+                                                "text": "box.isNotEmpty()"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "c80a7a2f1c8743a6"
+                    }
+                },
+                {
+                    "ruleId": "UseKtx",
+                    "ruleIndex": 7,
+                    "message": {
+                        "text": "Use the KTX extension function SharedPreferences.edit instead?",
+                        "markdown": "Use the KTX extension function `SharedPreferences.edit` instead?"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/tracker/ExitReasonTracker.kt"
+                                },
+                                "region": {
+                                    "startLine": 22,
+                                    "startColumn": 9,
+                                    "endLine": 22,
+                                    "endColumn": 21,
+                                    "charOffset": 928,
+                                    "charLength": 12,
+                                    "snippet": {
+                                        "text": "prefs.edit()"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 20,
+                                    "endLine": 25,
+                                    "snippet": {
+                                        "text": "            .filter { it.timestamp > lastSeen }\n        if (infos.isEmpty()) return\n        prefs.edit().putLong(KEY, infos.maxOf { it.timestamp }).apply()\n        // Only the most recent one describes \"the previous run\"; older ones were seen elsewhere.\n        val info = infos.maxByOrNull { it.timestamp } ?: return\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Replace with the edit extension function"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "lenspulse/src/main/java/com/ravi/lenspulse/tracker/ExitReasonTracker.kt"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 22,
+                                                "startColumn": 15,
+                                                "charOffset": 934,
+                                                "endLine": 22,
+                                                "endColumn": 20,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "edit"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 22,
+                                                "startColumn": 20,
+                                                "charOffset": 939,
+                                                "endLine": 22,
+                                                "endColumn": 21,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": " {"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 22,
+                                                "startColumn": 21,
+                                                "charOffset": 940,
+                                                "endLine": 22,
+                                                "endColumn": 22,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": ""
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 22,
+                                                "startColumn": 64,
+                                                "charOffset": 983,
+                                                "endLine": 22,
+                                                "endColumn": 72,
+                                                "charLength": 8
+                                            },
+                                            "insertedContent": {
+                                                "text": "}"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "27602a809680e323"
+                    }
+                },
+                {
+                    "ruleId": "UseKtx",
+                    "ruleIndex": 7,
+                    "message": {
+                        "text": "Use the KTX extension function ViewGroup.isNotEmpty instead?",
+                        "markdown": "Use the KTX extension function `ViewGroup.isNotEmpty` instead?"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/InsightsScreen.kt"
+                                },
+                                "region": {
+                                    "startLine": 132,
+                                    "startColumn": 21,
+                                    "endLine": 132,
+                                    "endColumn": 39,
+                                    "charOffset": 5855,
+                                    "charLength": 18,
+                                    "snippet": {
+                                        "text": "row.childCount > 0"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 130,
+                                    "endLine": 135,
+                                    "snippet": {
+                                        "text": "            if (active) t.clickable(ui, 12, onTap)\n            row.addView(t, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {\n                if (row.childCount > 0) leftMargin = ui.dp(8)\n            })\n        }\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Replace with the isNotEmpty extension function"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/InsightsScreen.kt"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 132,
+                                                "startColumn": 21,
+                                                "charOffset": 5855,
+                                                "endLine": 132,
+                                                "endColumn": 39,
+                                                "charLength": 18
+                                            },
+                                            "insertedContent": {
+                                                "text": "row.isNotEmpty()"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "a162822a7194f4ca"
+                    }
+                },
+                {
+                    "ruleId": "UseKtx",
+                    "ruleIndex": 7,
+                    "message": {
+                        "text": "Use the KTX extension function SharedPreferences.edit instead?",
+                        "markdown": "Use the KTX extension function `SharedPreferences.edit` instead?"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/core/LensPulseRuntime.kt"
+                                },
+                                "region": {
+                                    "startLine": 89,
+                                    "startColumn": 9,
+                                    "endLine": 89,
+                                    "endColumn": 21,
+                                    "charOffset": 3551,
+                                    "charLength": 12,
+                                    "snippet": {
+                                        "text": "prefs.edit()"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 87,
+                                    "endLine": 92,
+                                    "snippet": {
+                                        "text": "        if (value == enabled) return\n        enabled = value\n        prefs.edit().putBoolean(KEY_ENABLED, value).apply()\n        if (value) startTrackers() else stopTrackers()\n        bubble.refresh()\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Replace with the edit extension function"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "lenspulse/src/main/java/com/ravi/lenspulse/core/LensPulseRuntime.kt"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 89,
+                                                "startColumn": 15,
+                                                "charOffset": 3557,
+                                                "endLine": 89,
+                                                "endColumn": 20,
+                                                "charLength": 5
+                                            },
+                                            "insertedContent": {
+                                                "text": "edit"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 89,
+                                                "startColumn": 20,
+                                                "charOffset": 3562,
+                                                "endLine": 89,
+                                                "endColumn": 21,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": " {"
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 89,
+                                                "startColumn": 21,
+                                                "charOffset": 3563,
+                                                "endLine": 89,
+                                                "endColumn": 22,
+                                                "charLength": 1
+                                            },
+                                            "insertedContent": {
+                                                "text": ""
+                                            }
+                                        },
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 89,
+                                                "startColumn": 52,
+                                                "charOffset": 3594,
+                                                "endLine": 89,
+                                                "endColumn": 60,
+                                                "charLength": 8
+                                            },
+                                            "insertedContent": {
+                                                "text": "}"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "b68eb9aca2717541"
+                    }
+                },
+                {
+                    "ruleId": "UseKtx",
+                    "ruleIndex": 7,
+                    "message": {
+                        "text": "Use the KTX extension function Int.toDrawable instead?",
+                        "markdown": "Use the KTX extension function `Int.toDrawable` instead?"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/LiveCodeView.kt"
+                                },
+                                "region": {
+                                    "startLine": 361,
+                                    "startColumn": 36,
+                                    "endLine": 361,
+                                    "endColumn": 78,
+                                    "charOffset": 16249,
+                                    "charLength": 42,
+                                    "snippet": {
+                                        "text": "android.graphics.drawable.ColorDrawable(0)"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 359,
+                                    "endLine": 364,
+                                    "snippet": {
+                                        "text": "        private val text: TextView = ui.text(\"\", Ui.T.Mono, lines = 1)\n        private val rightText = ui.text(\"\", Ui.T.MonoSub).apply { gravity = Gravity.END }\n        private val flashOverlay = android.graphics.drawable.ColorDrawable(0)\n\n        init {\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "fixes": [
+                        {
+                            "description": {
+                                "text": "Replace with the toDrawable extension function"
+                            },
+                            "artifactChanges": [
+                                {
+                                    "artifactLocation": {
+                                        "uriBaseId": "%SRCROOT%",
+                                        "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/LiveCodeView.kt"
+                                    },
+                                    "replacements": [
+                                        {
+                                            "deletedRegion": {
+                                                "startLine": 361,
+                                                "startColumn": 36,
+                                                "charOffset": 16249,
+                                                "endLine": 361,
+                                                "endColumn": 78,
+                                                "charLength": 42
+                                            },
+                                            "insertedContent": {
+                                                "text": "0.toDrawable()"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "cdef632f028c9acc"
+                    }
+                },
+                {
+                    "ruleId": "ClickableViewAccessibility",
+                    "ruleIndex": 0,
+                    "message": {
+                        "text": "Custom view `BubbleView` has setOnTouchListener called on it but does not override performClick",
+                        "markdown": "Custom view ``BubbleView`` has `setOnTouchListener` called on it but does not override `performClick`"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/bubble/BubbleController.kt"
+                                },
+                                "region": {
+                                    "startLine": 193,
+                                    "startColumn": 9,
+                                    "endLine": 193,
+                                    "endColumn": 74,
+                                    "charOffset": 8032,
+                                    "charLength": 65,
+                                    "snippet": {
+                                        "text": "view.setOnTouchListener(DragListener(activity, wm, view, lp, ui))"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 191,
+                                    "endLine": 196,
+                                    "snippet": {
+                                        "text": "        bubble = view\n        params = lp\n        view.setOnTouchListener(DragListener(activity, wm, view, lp, ui))\n        if (popBubble) {\n            popBubble = false\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "baadf090f5d8c274"
+                    }
+                },
+                {
+                    "ruleId": "ClickableViewAccessibility",
+                    "ruleIndex": 0,
+                    "message": {
+                        "text": "onTouch lambda should call View#performClick when a click is detected",
+                        "markdown": "`onTouch` lambda should call `View#performClick` when a click is detected"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/LensPanel.kt"
+                                },
+                                "region": {
+                                    "startLine": 195,
+                                    "startColumn": 30,
+                                    "endLine": 215,
+                                    "endColumn": 10,
+                                    "charOffset": 8493,
+                                    "charLength": 963,
+                                    "snippet": {
+                                        "text": "{ _, e ->\n            when (e.actionMasked) {\n                MotionEvent.ACTION_DOWN -> { downX = e.rawX; downY = e.rawY; moving = false }\n                MotionEvent.ACTION_MOVE -> {\n                    val dx = e.rawX - downX\n                    val dy = e.rawY - downY\n                    if (!moving && kotlin.math.hypot(dx, dy) > ui.dp(6)) moving = true\n                    if (moving) callbacks.onMove(dx, dy, false)\n                }\n                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {\n                    if (moving) {\n                        callbacks.onMove(e.rawX - downX, e.rawY - downY, true)\n                    } else if (e.actionMasked == MotionEvent.ACTION_UP) {\n                        val now = android.os.SystemClock.uptimeMillis()\n                        if (now - lastTap < 300) callbacks.onToggleSize()\n                        lastTap = now\n                    }\n                }\n            }\n            true\n        }"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 193,
+                                    "endLine": 218,
+                                    "snippet": {
+                                        "text": "        var moving = false\n        var lastTap = 0L\n        v.setOnTouchListener { _, e ->\n            when (e.actionMasked) {\n                MotionEvent.ACTION_DOWN -> { downX = e.rawX; downY = e.rawY; moving = false }\n                MotionEvent.ACTION_MOVE -> {\n                    val dx = e.rawX - downX\n                    val dy = e.rawY - downY\n                    if (!moving && kotlin.math.hypot(dx, dy) > ui.dp(6)) moving = true\n                    if (moving) callbacks.onMove(dx, dy, false)\n                }\n                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {\n                    if (moving) {\n                        callbacks.onMove(e.rawX - downX, e.rawY - downY, true)\n                    } else if (e.actionMasked == MotionEvent.ACTION_UP) {\n                        val now = android.os.SystemClock.uptimeMillis()\n                        if (now - lastTap < 300) callbacks.onToggleSize()\n                        lastTap = now\n                    }\n                }\n            }\n            true\n        }\n    }\n\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "fa2f9b1740b347d3"
+                    }
+                },
+                {
+                    "ruleId": "ClickableViewAccessibility",
+                    "ruleIndex": 0,
+                    "message": {
+                        "text": "onTouch lambda should call View#performClick when a click is detected",
+                        "markdown": "`onTouch` lambda should call `View#performClick` when a click is detected"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/LensPanel.kt"
+                                },
+                                "region": {
+                                    "startLine": 234,
+                                    "startColumn": 28,
+                                    "endLine": 241,
+                                    "endColumn": 10,
+                                    "charOffset": 10158,
+                                    "charLength": 372,
+                                    "snippet": {
+                                        "text": "{ _, e ->\n            when (e.actionMasked) {\n                MotionEvent.ACTION_DOWN -> { x0 = e.rawX; y0 = e.rawY }\n                MotionEvent.ACTION_MOVE -> callbacks.onResize(e.rawX - x0, e.rawY - y0, false)\n                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> callbacks.onResize(e.rawX - x0, e.rawY - y0, true)\n            }\n            true\n        }"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 232,
+                                    "endLine": 244,
+                                    "snippet": {
+                                        "text": "        var x0 = 0f\n        var y0 = 0f\n        setOnTouchListener { _, e ->\n            when (e.actionMasked) {\n                MotionEvent.ACTION_DOWN -> { x0 = e.rawX; y0 = e.rawY }\n                MotionEvent.ACTION_MOVE -> callbacks.onResize(e.rawX - x0, e.rawY - y0, false)\n                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> callbacks.onResize(e.rawX - x0, e.rawY - y0, true)\n            }\n            true\n        }\n    }\n\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "29894387f4419094"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/widget/CodeGlimpse.kt"
+                                },
+                                "region": {
+                                    "startLine": 112,
+                                    "startColumn": 22,
+                                    "endLine": 112,
+                                    "endColumn": 76,
+                                    "charOffset": 5082,
+                                    "charLength": 54,
+                                    "snippet": {
+                                        "text": "\"fun \" + CodeIndex.methodOf(node?.name ?: snippet.key)"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 110,
+                                    "endLine": 115,
+                                    "snippet": {
+                                        "text": "    fun show(snippet: Snippet, node: CallNode?, walk: Boolean, mainThread: Boolean = true, focus: Boolean = false) {\n        walkToken++\n        title.text = \"fun \" + CodeIndex.methodOf(node?.name ?: snippet.key) + \"()\"\n        location.text = snippet.location\n        body.removeAllViews()\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "c77dcad19068b120"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/widget/CodeGlimpse.kt"
+                                },
+                                "region": {
+                                    "startLine": 112,
+                                    "startColumn": 22,
+                                    "endLine": 112,
+                                    "endColumn": 83,
+                                    "charOffset": 5082,
+                                    "charLength": 61,
+                                    "snippet": {
+                                        "text": "\"fun \" + CodeIndex.methodOf(node?.name ?: snippet.key) + \"()\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 110,
+                                    "endLine": 115,
+                                    "snippet": {
+                                        "text": "    fun show(snippet: Snippet, node: CallNode?, walk: Boolean, mainThread: Boolean = true, focus: Boolean = false) {\n        walkToken++\n        title.text = \"fun \" + CodeIndex.methodOf(node?.name ?: snippet.key) + \"()\"\n        location.text = snippet.location\n        body.removeAllViews()\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "c77dcad19068b120"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/widget/CodeGlimpse.kt"
+                                },
+                                "region": {
+                                    "startLine": 112,
+                                    "startColumn": 23,
+                                    "endLine": 112,
+                                    "endColumn": 27,
+                                    "charOffset": 5083,
+                                    "charLength": 4,
+                                    "snippet": {
+                                        "text": "fun "
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 110,
+                                    "endLine": 115,
+                                    "snippet": {
+                                        "text": "    fun show(snippet: Snippet, node: CallNode?, walk: Boolean, mainThread: Boolean = true, focus: Boolean = false) {\n        walkToken++\n        title.text = \"fun \" + CodeIndex.methodOf(node?.name ?: snippet.key) + \"()\"\n        location.text = snippet.location\n        body.removeAllViews()\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "c77dcad19068b120"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/widget/CodeGlimpse.kt"
+                                },
+                                "region": {
+                                    "startLine": 172,
+                                    "startColumn": 39,
+                                    "endLine": 172,
+                                    "endColumn": 115,
+                                    "charOffset": 8001,
+                                    "charLength": 76,
+                                    "snippet": {
+                                        "text": "\"line ${snippet.line + idx} → ${CodeIndex.methodOf(c.name)}() · ${label(c)}\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 170,
+                                    "endLine": 175,
+                                    "snippet": {
+                                        "text": "                        r.mark(true, label(c), colorFor(c, mainThread))\n                        // The step, readable without scrolling: \"line 34 → onCartClicked() · 4.1ms\"\n                        status.text = \"line ${snippet.line + idx} → ${CodeIndex.methodOf(c.name)}() · ${label(c)}\"\n                        status.setTextColor(colorFor(c, mainThread))\n                    }\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "33aab53c0b76883d"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/widget/CodeGlimpse.kt"
+                                },
+                                "region": {
+                                    "startLine": 172,
+                                    "startColumn": 47,
+                                    "endLine": 172,
+                                    "endColumn": 65,
+                                    "charOffset": 8009,
+                                    "charLength": 18,
+                                    "snippet": {
+                                        "text": "snippet.line + idx"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 170,
+                                    "endLine": 175,
+                                    "snippet": {
+                                        "text": "                        r.mark(true, label(c), colorFor(c, mainThread))\n                        // The step, readable without scrolling: \"line 34 → onCartClicked() · 4.1ms\"\n                        status.text = \"line ${snippet.line + idx} → ${CodeIndex.methodOf(c.name)}() · ${label(c)}\"\n                        status.setTextColor(colorFor(c, mainThread))\n                    }\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "33aab53c0b76883d"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/widget/CodeGlimpse.kt"
+                                },
+                                "region": {
+                                    "startLine": 172,
+                                    "startColumn": 40,
+                                    "endLine": 172,
+                                    "endColumn": 45,
+                                    "charOffset": 8002,
+                                    "charLength": 5,
+                                    "snippet": {
+                                        "text": "line "
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 170,
+                                    "endLine": 175,
+                                    "snippet": {
+                                        "text": "                        r.mark(true, label(c), colorFor(c, mainThread))\n                        // The step, readable without scrolling: \"line 34 → onCartClicked() · 4.1ms\"\n                        status.text = \"line ${snippet.line + idx} → ${CodeIndex.methodOf(c.name)}() · ${label(c)}\"\n                        status.setTextColor(colorFor(c, mainThread))\n                    }\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "33aab53c0b76883d"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/CodeMapView.kt"
+                                },
+                                "region": {
+                                    "startLine": 235,
+                                    "startColumn": 25,
+                                    "endLine": 235,
+                                    "endColumn": 71,
+                                    "charOffset": 10152,
+                                    "charLength": 46,
+                                    "snippet": {
+                                        "text": "\"×${c.calls}  ${Format.durationUs(c.totalUs)}\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 233,
+                                    "endLine": 238,
+                                    "snippet": {
+                                        "text": "            dot.background = ui.rounded(classHeat(c), 4)\n            title.text = code(\"class  \" to ui.text3, c.name to ui.text)\n            meta.text = \"×${c.calls}  ${Format.durationUs(c.totalUs)}\"\n            meta.setTextColor(if (c.hottestUs >= 16_000) ui.durationColor(c.hottestUs / 1000.0) else ui.text3)\n            chevron.rotation = if (r.collapsed) -90f else 0f\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "1ab077e4308d7042"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/CodeMapView.kt"
+                                },
+                                "region": {
+                                    "startLine": 272,
+                                    "startColumn": 24,
+                                    "endLine": 272,
+                                    "endColumn": 95,
+                                    "charOffset": 12248,
+                                    "charLength": 71,
+                                    "snippet": {
+                                        "text": "(if (m.calls > 1) \"×${m.calls}  \" else \"\") + Format.durationUs(m.avgUs)"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 270,
+                                    "endLine": 275,
+                                    "snippet": {
+                                        "text": "            name.text = code(\"fun \" to keyword, fn to (if (open) ui.accent else ui.codeText), \"()$suffix\" to ui.codeGutter)\n            name.textSize = 12.5f\n            dur.text = (if (m.calls > 1) \"×${m.calls}  \" else \"\") + Format.durationUs(m.avgUs)\n            val ms = m.avgUs / 1000.0\n            dur.setTextColor(if (ms >= 16 && m.mainThread) ui.durationColor(ms) else ui.codeGutter)\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "99fa57dc36701154"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Number formatting does not take into account locale settings. Consider using String.format instead.",
+                        "markdown": "Number formatting does not take into account locale settings. Consider using `String.format` instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/FlowScreen.kt"
+                                },
+                                "region": {
+                                    "startLine": 329,
+                                    "startColumn": 24,
+                                    "endLine": 329,
+                                    "endColumn": 42,
+                                    "charOffset": 14269,
+                                    "charLength": 18,
+                                    "snippet": {
+                                        "text": "c.index.toString()"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 327,
+                                    "endLine": 332,
+                                    "snippet": {
+                                        "text": "            val c = r.c\n            val color = if (c.crashed) ui.error else ui.accent\n            num.text = c.index.toString()\n            num.background = ui.rounded(color, 11)\n            name.text = c.title\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "ae7b0fb5864e9d9c"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/FlowScreen.kt"
+                                },
+                                "region": {
+                                    "startLine": 496,
+                                    "startColumn": 25,
+                                    "endLine": 496,
+                                    "endColumn": 65,
+                                    "charOffset": 22667,
+                                    "charLength": 40,
+                                    "snippet": {
+                                        "text": "(if (r.depth == 0) \"\" else \"└ \") + shown"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 494,
+                                    "endLine": 499,
+                                    "snippet": {
+                                        "text": "            val clean = n.name.removeSuffix(\" λ\")\n            val shown = if (r.screen != null && clean.startsWith(r.screen + \".\")) clean.removePrefix(r.screen + \".\") else clean\n            name.text = (if (r.depth == 0) \"\" else \"└ \") + shown + \"()\" +\n                if (!r.t.mainThread && r.depth == 0) \"  · ${r.t.thread}\" else \"\"\n            name.setTextColor(if (r.depth == 0) ui.codeText else ui.text2)\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "5fded697e04d1a7d"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/FlowScreen.kt"
+                                },
+                                "region": {
+                                    "startLine": 496,
+                                    "startColumn": 25,
+                                    "endLine": 496,
+                                    "endColumn": 72,
+                                    "charOffset": 22667,
+                                    "charLength": 47,
+                                    "snippet": {
+                                        "text": "(if (r.depth == 0) \"\" else \"└ \") + shown + \"()\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 494,
+                                    "endLine": 499,
+                                    "snippet": {
+                                        "text": "            val clean = n.name.removeSuffix(\" λ\")\n            val shown = if (r.screen != null && clean.startsWith(r.screen + \".\")) clean.removePrefix(r.screen + \".\") else clean\n            name.text = (if (r.depth == 0) \"\" else \"└ \") + shown + \"()\" +\n                if (!r.t.mainThread && r.depth == 0) \"  · ${r.t.thread}\" else \"\"\n            name.setTextColor(if (r.depth == 0) ui.codeText else ui.text2)\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "5fded697e04d1a7d"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/FlowScreen.kt"
+                                },
+                                "region": {
+                                    "startLine": 496,
+                                    "startColumn": 25,
+                                    "endLine": 497,
+                                    "endColumn": 81,
+                                    "charOffset": 22667,
+                                    "charLength": 130,
+                                    "snippet": {
+                                        "text": "(if (r.depth == 0) \"\" else \"└ \") + shown + \"()\" +\n                if (!r.t.mainThread && r.depth == 0) \"  · ${r.t.thread}\" else \"\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 494,
+                                    "endLine": 500,
+                                    "snippet": {
+                                        "text": "            val clean = n.name.removeSuffix(\" λ\")\n            val shown = if (r.screen != null && clean.startsWith(r.screen + \".\")) clean.removePrefix(r.screen + \".\") else clean\n            name.text = (if (r.depth == 0) \"\" else \"└ \") + shown + \"()\" +\n                if (!r.t.mainThread && r.depth == 0) \"  · ${r.t.thread}\" else \"\"\n            name.setTextColor(if (r.depth == 0) ui.codeText else ui.text2)\n            name.textSize = 11.5f\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "3cb5a76a9805b702"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/FlowScreen.kt"
+                                },
+                                "region": {
+                                    "startLine": 501,
+                                    "startColumn": 24,
+                                    "endLine": 501,
+                                    "endColumn": 95,
+                                    "charOffset": 22995,
+                                    "charLength": 71,
+                                    "snippet": {
+                                        "text": "(if (n.count > 1) \"×${n.count}  \" else \"\") + Format.durationUs(n.durUs)"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 499,
+                                    "endLine": 504,
+                                    "snippet": {
+                                        "text": "            name.textSize = 11.5f\n            val ms = n.durUs / 1000.0 / n.count.coerceAtLeast(1)\n            dur.text = (if (n.count > 1) \"×${n.count}  \" else \"\") + Format.durationUs(n.durUs)\n            dur.textSize = 11.5f\n            dur.setTextColor(if (ms >= 16 && r.t.mainThread) ui.durationColor(ms) else ui.codeGutter)\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "51dbe8c959892c4e"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/LensPanel.kt"
+                                },
+                                "region": {
+                                    "startLine": 336,
+                                    "startColumn": 27,
+                                    "endLine": 336,
+                                    "endColumn": 39,
+                                    "charOffset": 13624,
+                                    "charLength": 12,
+                                    "snippet": {
+                                        "text": "Live session"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 334,
+                                    "endLine": 339,
+                                    "snippet": {
+                                        "text": "        val d = data\n        if (d.live) {\n            title.text = \"Live session\"\n            subtitle.text = \"● ${Format.duration(d.now - d.session.startTime)} · ${Format.count(d.entries.size)} events · ${d.session.device}\"\n            subtitle.setTextColor(ui.ok)\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "18dc2dcb01294393"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/LensPanel.kt"
+                                },
+                                "region": {
+                                    "startLine": 337,
+                                    "startColumn": 29,
+                                    "endLine": 337,
+                                    "endColumn": 143,
+                                    "charOffset": 13666,
+                                    "charLength": 114,
+                                    "snippet": {
+                                        "text": "\"● ${Format.duration(d.now - d.session.startTime)} · ${Format.count(d.entries.size)} events · ${d.session.device}\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 335,
+                                    "endLine": 340,
+                                    "snippet": {
+                                        "text": "        if (d.live) {\n            title.text = \"Live session\"\n            subtitle.text = \"● ${Format.duration(d.now - d.session.startTime)} · ${Format.count(d.entries.size)} events · ${d.session.device}\"\n            subtitle.setTextColor(ui.ok)\n        } else {\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "e77d6dca69ff1421"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/LensPanel.kt"
+                                },
+                                "region": {
+                                    "startLine": 337,
+                                    "startColumn": 113,
+                                    "endLine": 337,
+                                    "endColumn": 123,
+                                    "charOffset": 13750,
+                                    "charLength": 10,
+                                    "snippet": {
+                                        "text": " events · "
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 335,
+                                    "endLine": 340,
+                                    "snippet": {
+                                        "text": "        if (d.live) {\n            title.text = \"Live session\"\n            subtitle.text = \"● ${Format.duration(d.now - d.session.startTime)} · ${Format.count(d.entries.size)} events · ${d.session.device}\"\n            subtitle.setTextColor(ui.ok)\n        } else {\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "e77d6dca69ff1421"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/LensPanel.kt"
+                                },
+                                "region": {
+                                    "startLine": 341,
+                                    "startColumn": 29,
+                                    "endLine": 342,
+                                    "endColumn": 126,
+                                    "charOffset": 13924,
+                                    "charLength": 173,
+                                    "snippet": {
+                                        "text": "(if (d.session.crashed) \"Crashed · \" else \"\") +\n                \"${Format.duration(d.session.durationMs)} · ${Format.count(d.entries.size)} events · ${d.session.appVersion}\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 339,
+                                    "endLine": 345,
+                                    "snippet": {
+                                        "text": "        } else {\n            title.text = Format.day(d.session.startTime)\n            subtitle.text = (if (d.session.crashed) \"Crashed · \" else \"\") +\n                \"${Format.duration(d.session.durationMs)} · ${Format.count(d.entries.size)} events · ${d.session.appVersion}\"\n            subtitle.setTextColor(if (d.session.crashed) ui.error else ui.text3)\n        }\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "699a58858681ac7e"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/LensPanel.kt"
+                                },
+                                "region": {
+                                    "startLine": 342,
+                                    "startColumn": 17,
+                                    "endLine": 342,
+                                    "endColumn": 126,
+                                    "charOffset": 13988,
+                                    "charLength": 109,
+                                    "snippet": {
+                                        "text": "\"${Format.duration(d.session.durationMs)} · ${Format.count(d.entries.size)} events · ${d.session.appVersion}\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 340,
+                                    "endLine": 345,
+                                    "snippet": {
+                                        "text": "            title.text = Format.day(d.session.startTime)\n            subtitle.text = (if (d.session.crashed) \"Crashed · \" else \"\") +\n                \"${Format.duration(d.session.durationMs)} · ${Format.count(d.entries.size)} events · ${d.session.appVersion}\"\n            subtitle.setTextColor(if (d.session.crashed) ui.error else ui.text3)\n        }\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "b88cd2a867bb58d7"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/LensPanel.kt"
+                                },
+                                "region": {
+                                    "startLine": 342,
+                                    "startColumn": 92,
+                                    "endLine": 342,
+                                    "endColumn": 102,
+                                    "charOffset": 14063,
+                                    "charLength": 10,
+                                    "snippet": {
+                                        "text": " events · "
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 340,
+                                    "endLine": 345,
+                                    "snippet": {
+                                        "text": "            title.text = Format.day(d.session.startTime)\n            subtitle.text = (if (d.session.crashed) \"Crashed · \" else \"\") +\n                \"${Format.duration(d.session.durationMs)} · ${Format.count(d.entries.size)} events · ${d.session.appVersion}\"\n            subtitle.setTextColor(if (d.session.crashed) ui.error else ui.text3)\n        }\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "b88cd2a867bb58d7"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/LiveCodeView.kt"
+                                },
+                                "region": {
+                                    "startLine": 180,
+                                    "startColumn": 26,
+                                    "endLine": 180,
+                                    "endColumn": 36,
+                                    "charOffset": 7355,
+                                    "charLength": 10,
+                                    "snippet": {
+                                        "text": "◼ RECORDED"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 178,
+                                    "endLine": 183,
+                                    "snippet": {
+                                        "text": "        data = d\n        if (!d.live) {\n            live.text = \"◼ RECORDED\"\n            live.setTextColor(ui.text3)\n        } else if (!paused) {\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "51e3416e53f39306"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/LiveCodeView.kt"
+                                },
+                                "region": {
+                                    "startLine": 183,
+                                    "startColumn": 26,
+                                    "endLine": 183,
+                                    "endColumn": 32,
+                                    "charOffset": 7462,
+                                    "charLength": 6,
+                                    "snippet": {
+                                        "text": "● LIVE"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 181,
+                                    "endLine": 186,
+                                    "snippet": {
+                                        "text": "            live.setTextColor(ui.text3)\n        } else if (!paused) {\n            live.text = \"● LIVE\"\n            live.setTextColor(ui.accent)\n        }\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "fff5dab6612341bf"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/NetworkScreen.kt"
+                                },
+                                "region": {
+                                    "startLine": 70,
+                                    "startColumn": 24,
+                                    "endLine": 70,
+                                    "endColumn": 60,
+                                    "charOffset": 2814,
+                                    "charLength": 36,
+                                    "snippet": {
+                                        "text": "\"${all.size} calls · $failed failed\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 68,
+                                    "endLine": 73,
+                                    "snippet": {
+                                        "text": "        maxMs = all.maxOfOrNull { it.durationMs }?.coerceAtLeast(1) ?: 1\n        val shown = (if (failedOnly) all.filter { it.failed } else all).asReversed()\n        summary.text = \"${all.size} calls · $failed failed\"\n        toggle.text = if (failedOnly) \"Show all\" else \"Failed only\"\n        toggle.setTextColor(if (failedOnly) ui.surface else ui.text2)\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "9a0e991f86ca4f48"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/NetworkScreen.kt"
+                                },
+                                "region": {
+                                    "startLine": 70,
+                                    "startColumn": 36,
+                                    "endLine": 70,
+                                    "endColumn": 45,
+                                    "charOffset": 2826,
+                                    "charLength": 9,
+                                    "snippet": {
+                                        "text": " calls · "
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 68,
+                                    "endLine": 73,
+                                    "snippet": {
+                                        "text": "        maxMs = all.maxOfOrNull { it.durationMs }?.coerceAtLeast(1) ?: 1\n        val shown = (if (failedOnly) all.filter { it.failed } else all).asReversed()\n        summary.text = \"${all.size} calls · $failed failed\"\n        toggle.text = if (failedOnly) \"Show all\" else \"Failed only\"\n        toggle.setTextColor(if (failedOnly) ui.surface else ui.text2)\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "9a0e991f86ca4f48"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/NetworkScreen.kt"
+                                },
+                                "region": {
+                                    "startLine": 70,
+                                    "startColumn": 52,
+                                    "endLine": 70,
+                                    "endColumn": 59,
+                                    "charOffset": 2842,
+                                    "charLength": 7,
+                                    "snippet": {
+                                        "text": " failed"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 68,
+                                    "endLine": 73,
+                                    "snippet": {
+                                        "text": "        maxMs = all.maxOfOrNull { it.durationMs }?.coerceAtLeast(1) ?: 1\n        val shown = (if (failedOnly) all.filter { it.failed } else all).asReversed()\n        summary.text = \"${all.size} calls · $failed failed\"\n        toggle.text = if (failedOnly) \"Show all\" else \"Failed only\"\n        toggle.setTextColor(if (failedOnly) ui.surface else ui.text2)\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "9a0e991f86ca4f48"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/SessionsScreen.kt"
+                                },
+                                "region": {
+                                    "startLine": 87,
+                                    "startColumn": 25,
+                                    "endLine": 87,
+                                    "endColumn": 95,
+                                    "charOffset": 3678,
+                                    "charLength": 70,
+                                    "snippet": {
+                                        "text": "\"${Format.duration(s.durationMs)}  ·  ${s.appVersion}  ·  ${s.device}\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 85,
+                                    "endLine": 90,
+                                    "snippet": {
+                                        "text": "            val open = s.id == viewing\n            day.text = Format.day(s.startTime)\n            meta.text = \"${Format.duration(s.durationMs)}  ·  ${s.appVersion}  ·  ${s.device}\"\n            counts.text = \"${Format.count(s.entryCount)} ev\" + if (s.errorCount > 0) \" · ${s.errorCount} err\" else \"\"\n            counts.setTextColor(if (s.errorCount > 0) ui.error else ui.text3)\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "8c96beb3356b006b"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/SessionsScreen.kt"
+                                },
+                                "region": {
+                                    "startLine": 88,
+                                    "startColumn": 27,
+                                    "endLine": 88,
+                                    "endColumn": 61,
+                                    "charOffset": 3775,
+                                    "charLength": 34,
+                                    "snippet": {
+                                        "text": "\"${Format.count(s.entryCount)} ev\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 86,
+                                    "endLine": 91,
+                                    "snippet": {
+                                        "text": "            day.text = Format.day(s.startTime)\n            meta.text = \"${Format.duration(s.durationMs)}  ·  ${s.appVersion}  ·  ${s.device}\"\n            counts.text = \"${Format.count(s.entryCount)} ev\" + if (s.errorCount > 0) \" · ${s.errorCount} err\" else \"\"\n            counts.setTextColor(if (s.errorCount > 0) ui.error else ui.text3)\n            badge.visibility = if (live || s.crashed || open) View.VISIBLE else View.GONE\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "90c7f3db7f2b91f9"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/SessionsScreen.kt"
+                                },
+                                "region": {
+                                    "startLine": 88,
+                                    "startColumn": 27,
+                                    "endLine": 88,
+                                    "endColumn": 118,
+                                    "charOffset": 3775,
+                                    "charLength": 91,
+                                    "snippet": {
+                                        "text": "\"${Format.count(s.entryCount)} ev\" + if (s.errorCount > 0) \" · ${s.errorCount} err\" else \"\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 86,
+                                    "endLine": 91,
+                                    "snippet": {
+                                        "text": "            day.text = Format.day(s.startTime)\n            meta.text = \"${Format.duration(s.durationMs)}  ·  ${s.appVersion}  ·  ${s.device}\"\n            counts.text = \"${Format.count(s.entryCount)} ev\" + if (s.errorCount > 0) \" · ${s.errorCount} err\" else \"\"\n            counts.setTextColor(if (s.errorCount > 0) ui.error else ui.text3)\n            badge.visibility = if (live || s.crashed || open) View.VISIBLE else View.GONE\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "90c7f3db7f2b91f9"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/SessionsScreen.kt"
+                                },
+                                "region": {
+                                    "startLine": 88,
+                                    "startColumn": 57,
+                                    "endLine": 88,
+                                    "endColumn": 60,
+                                    "charOffset": 3805,
+                                    "charLength": 3,
+                                    "snippet": {
+                                        "text": " ev"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 86,
+                                    "endLine": 91,
+                                    "snippet": {
+                                        "text": "            day.text = Format.day(s.startTime)\n            meta.text = \"${Format.duration(s.durationMs)}  ·  ${s.appVersion}  ·  ${s.device}\"\n            counts.text = \"${Format.count(s.entryCount)} ev\" + if (s.errorCount > 0) \" · ${s.errorCount} err\" else \"\"\n            counts.setTextColor(if (s.errorCount > 0) ui.error else ui.text3)\n            badge.visibility = if (live || s.crashed || open) View.VISIBLE else View.GONE\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "90c7f3db7f2b91f9"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/SessionsScreen.kt"
+                                },
+                                "region": {
+                                    "startLine": 92,
+                                    "startColumn": 41,
+                                    "endLine": 92,
+                                    "endColumn": 45,
+                                    "charOffset": 4094,
+                                    "charLength": 4,
+                                    "snippet": {
+                                        "text": "LIVE"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 90,
+                                    "endLine": 95,
+                                    "snippet": {
+                                        "text": "            badge.visibility = if (live || s.crashed || open) View.VISIBLE else View.GONE\n            when {\n                live -> { badge.text = \"LIVE\"; badge.setTextColor(ui.ok); badge.background = ui.rounded(ui.tint(ui.ok, 0.13f), 6) }\n                s.crashed -> { badge.text = \"CRASH\"; badge.setTextColor(ui.error); badge.background = ui.rounded(ui.tint(ui.error, 0.13f), 6) }\n                else -> { badge.text = \"OPEN\"; badge.setTextColor(ui.accent); badge.background = ui.rounded(ui.tint(ui.accent, 0.13f), 6) }\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "b0b9b3c6fbd71d59"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/SessionsScreen.kt"
+                                },
+                                "region": {
+                                    "startLine": 93,
+                                    "startColumn": 46,
+                                    "endLine": 93,
+                                    "endColumn": 51,
+                                    "charOffset": 4231,
+                                    "charLength": 5,
+                                    "snippet": {
+                                        "text": "CRASH"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 91,
+                                    "endLine": 96,
+                                    "snippet": {
+                                        "text": "            when {\n                live -> { badge.text = \"LIVE\"; badge.setTextColor(ui.ok); badge.background = ui.rounded(ui.tint(ui.ok, 0.13f), 6) }\n                s.crashed -> { badge.text = \"CRASH\"; badge.setTextColor(ui.error); badge.background = ui.rounded(ui.tint(ui.error, 0.13f), 6) }\n                else -> { badge.text = \"OPEN\"; badge.setTextColor(ui.accent); badge.background = ui.rounded(ui.tint(ui.accent, 0.13f), 6) }\n            }\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "b2705a922fdb22f6"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/SessionsScreen.kt"
+                                },
+                                "region": {
+                                    "startLine": 94,
+                                    "startColumn": 41,
+                                    "endLine": 94,
+                                    "endColumn": 45,
+                                    "charOffset": 4370,
+                                    "charLength": 4,
+                                    "snippet": {
+                                        "text": "OPEN"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 92,
+                                    "endLine": 97,
+                                    "snippet": {
+                                        "text": "                live -> { badge.text = \"LIVE\"; badge.setTextColor(ui.ok); badge.background = ui.rounded(ui.tint(ui.ok, 0.13f), 6) }\n                s.crashed -> { badge.text = \"CRASH\"; badge.setTextColor(ui.error); badge.background = ui.rounded(ui.tint(ui.error, 0.13f), 6) }\n                else -> { badge.text = \"OPEN\"; badge.setTextColor(ui.accent); badge.background = ui.rounded(ui.tint(ui.accent, 0.13f), 6) }\n            }\n            crash.visibility = if (s.crashed && s.crashTitle != null) View.VISIBLE else View.GONE\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "cb1bb2edd2123942"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "Do not concatenate text displayed with setText. Use resource string with placeholders.",
+                        "markdown": "Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/TimelineScreen.kt"
+                                },
+                                "region": {
+                                    "startLine": 235,
+                                    "startColumn": 32,
+                                    "endLine": 235,
+                                    "endColumn": 63,
+                                    "charOffset": 10096,
+                                    "charLength": 31,
+                                    "snippet": {
+                                        "text": "\"↓  ${shown.size - before} new\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 233,
+                                    "endLine": 238,
+                                    "snippet": {
+                                        "text": "                scrollToBottom()\n            } else if (shown.size > before && d.live) {\n                newPill.text = \"↓  ${shown.size - before} new\"\n                newPill.visibility = View.VISIBLE\n            }\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "cc17446b97b50e84"
+                    }
+                },
+                {
+                    "ruleId": "SetTextI18n",
+                    "ruleIndex": 6,
+                    "message": {
+                        "text": "String literal in setText can not be translated. Use Android resources instead.",
+                        "markdown": "String literal in `setText` can not be translated. Use Android resources instead."
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/java/com/ravi/lenspulse/ui/screens/TimelineScreen.kt"
+                                },
+                                "region": {
+                                    "startLine": 235,
+                                    "startColumn": 58,
+                                    "endLine": 235,
+                                    "endColumn": 62,
+                                    "charOffset": 10122,
+                                    "charLength": 4,
+                                    "snippet": {
+                                        "text": " new"
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 233,
+                                    "endLine": 238,
+                                    "snippet": {
+                                        "text": "                scrollToBottom()\n            } else if (shown.size > before && d.live) {\n                newPill.text = \"↓  ${shown.size - before} new\"\n                newPill.visibility = View.VISIBLE\n            }\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "cc17446b97b50e84"
+                    }
+                },
+                {
+                    "ruleId": "HardcodedText",
+                    "ruleIndex": 4,
+                    "message": {
+                        "text": "Hardcoded string \"Flow\", should use @string resource",
+                        "markdown": "Hardcoded string \"Flow\", should use `@string` resource"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/res/menu/lp_tabs.xml"
+                                },
+                                "region": {
+                                    "startLine": 3,
+                                    "startColumn": 77,
+                                    "endLine": 3,
+                                    "endColumn": 97,
+                                    "charOffset": 181,
+                                    "charLength": 20,
+                                    "snippet": {
+                                        "text": "android:title=\"Flow\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 1,
+                                    "endLine": 6,
+                                    "snippet": {
+                                        "text": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<menu xmlns:android=\"http://schemas.android.com/apk/res/android\">\n    <item android:id=\"@+id/lp_tab_flow\" android:icon=\"@drawable/lp_ic_flow\" android:title=\"Flow\" />\n    <item android:id=\"@+id/lp_tab_timeline\" android:icon=\"@drawable/lp_ic_timeline\" android:title=\"Timeline\" />\n    <item android:id=\"@+id/lp_tab_network\" android:icon=\"@drawable/lp_ic_network\" android:title=\"Network\" />\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "43a85a1859e0977d"
+                    }
+                },
+                {
+                    "ruleId": "HardcodedText",
+                    "ruleIndex": 4,
+                    "message": {
+                        "text": "Hardcoded string \"Timeline\", should use @string resource",
+                        "markdown": "Hardcoded string \"Timeline\", should use `@string` resource"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/res/menu/lp_tabs.xml"
+                                },
+                                "region": {
+                                    "startLine": 4,
+                                    "startColumn": 85,
+                                    "endLine": 4,
+                                    "endColumn": 109,
+                                    "charOffset": 289,
+                                    "charLength": 24,
+                                    "snippet": {
+                                        "text": "android:title=\"Timeline\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 2,
+                                    "endLine": 7,
+                                    "snippet": {
+                                        "text": "<menu xmlns:android=\"http://schemas.android.com/apk/res/android\">\n    <item android:id=\"@+id/lp_tab_flow\" android:icon=\"@drawable/lp_ic_flow\" android:title=\"Flow\" />\n    <item android:id=\"@+id/lp_tab_timeline\" android:icon=\"@drawable/lp_ic_timeline\" android:title=\"Timeline\" />\n    <item android:id=\"@+id/lp_tab_network\" android:icon=\"@drawable/lp_ic_network\" android:title=\"Network\" />\n    <item android:id=\"@+id/lp_tab_sessions\" android:icon=\"@drawable/lp_ic_sessions\" android:title=\"Sessions\" />\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "e341f717de1131bd"
+                    }
+                },
+                {
+                    "ruleId": "HardcodedText",
+                    "ruleIndex": 4,
+                    "message": {
+                        "text": "Hardcoded string \"Network\", should use @string resource",
+                        "markdown": "Hardcoded string \"Network\", should use `@string` resource"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/res/menu/lp_tabs.xml"
+                                },
+                                "region": {
+                                    "startLine": 5,
+                                    "startColumn": 83,
+                                    "endLine": 5,
+                                    "endColumn": 106,
+                                    "charOffset": 399,
+                                    "charLength": 23,
+                                    "snippet": {
+                                        "text": "android:title=\"Network\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 3,
+                                    "endLine": 8,
+                                    "snippet": {
+                                        "text": "    <item android:id=\"@+id/lp_tab_flow\" android:icon=\"@drawable/lp_ic_flow\" android:title=\"Flow\" />\n    <item android:id=\"@+id/lp_tab_timeline\" android:icon=\"@drawable/lp_ic_timeline\" android:title=\"Timeline\" />\n    <item android:id=\"@+id/lp_tab_network\" android:icon=\"@drawable/lp_ic_network\" android:title=\"Network\" />\n    <item android:id=\"@+id/lp_tab_sessions\" android:icon=\"@drawable/lp_ic_sessions\" android:title=\"Sessions\" />\n    <item android:id=\"@+id/lp_tab_insights\" android:icon=\"@drawable/lp_ic_insights\" android:title=\"Insights\" />\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "7ef9062c238f2c7d"
+                    }
+                },
+                {
+                    "ruleId": "HardcodedText",
+                    "ruleIndex": 4,
+                    "message": {
+                        "text": "Hardcoded string \"Sessions\", should use @string resource",
+                        "markdown": "Hardcoded string \"Sessions\", should use `@string` resource"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/res/menu/lp_tabs.xml"
+                                },
+                                "region": {
+                                    "startLine": 6,
+                                    "startColumn": 85,
+                                    "endLine": 6,
+                                    "endColumn": 109,
+                                    "charOffset": 510,
+                                    "charLength": 24,
+                                    "snippet": {
+                                        "text": "android:title=\"Sessions\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 4,
+                                    "endLine": 9,
+                                    "snippet": {
+                                        "text": "    <item android:id=\"@+id/lp_tab_timeline\" android:icon=\"@drawable/lp_ic_timeline\" android:title=\"Timeline\" />\n    <item android:id=\"@+id/lp_tab_network\" android:icon=\"@drawable/lp_ic_network\" android:title=\"Network\" />\n    <item android:id=\"@+id/lp_tab_sessions\" android:icon=\"@drawable/lp_ic_sessions\" android:title=\"Sessions\" />\n    <item android:id=\"@+id/lp_tab_insights\" android:icon=\"@drawable/lp_ic_insights\" android:title=\"Insights\" />\n</menu>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "56865209b26291dc"
+                    }
+                },
+                {
+                    "ruleId": "HardcodedText",
+                    "ruleIndex": 4,
+                    "message": {
+                        "text": "Hardcoded string \"Insights\", should use @string resource",
+                        "markdown": "Hardcoded string \"Insights\", should use `@string` resource"
+                    },
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {
+                                    "uriBaseId": "%SRCROOT%",
+                                    "uri": "lenspulse/src/main/res/menu/lp_tabs.xml"
+                                },
+                                "region": {
+                                    "startLine": 7,
+                                    "startColumn": 85,
+                                    "endLine": 7,
+                                    "endColumn": 109,
+                                    "charOffset": 622,
+                                    "charLength": 24,
+                                    "snippet": {
+                                        "text": "android:title=\"Insights\""
+                                    }
+                                },
+                                "contextRegion": {
+                                    "startLine": 5,
+                                    "endLine": 9,
+                                    "snippet": {
+                                        "text": "    <item android:id=\"@+id/lp_tab_network\" android:icon=\"@drawable/lp_ic_network\" android:title=\"Network\" />\n    <item android:id=\"@+id/lp_tab_sessions\" android:icon=\"@drawable/lp_ic_sessions\" android:title=\"Sessions\" />\n    <item android:id=\"@+id/lp_tab_insights\" android:icon=\"@drawable/lp_ic_insights\" android:title=\"Insights\" />\n</menu>\n"
+                                    }
+                                }
+                            }
+                        }
+                    ],
+                    "partialFingerprints": {
+                        "sourceContext/v1": "0204bb2521a6036c"
+                    }
+                }
+            ]
+        }
+    ]
+}
