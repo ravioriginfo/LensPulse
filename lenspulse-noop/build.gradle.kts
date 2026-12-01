@@ -8,10 +8,10 @@ plugins {
 android {
     namespace = "com.ravi.lenspulse.noop"
     compileSdk {
-        version = release(37)
+        version = release(36)
     }
     defaultConfig {
-        minSdk = 27
+        minSdk = 26
     }
     sourceSets.getByName("main").kotlin.srcDir("../lenspulse/src/shared/java")
     publishing {

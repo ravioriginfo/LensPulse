@@ -23,7 +23,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("com.github.ravioriginfo.LensPulse:lenspulse:0.1.1")
+    implementation("com.github.ravioriginfo.LensPulse:lenspulse:0.1.2")
 }
 ```
 
@@ -55,7 +55,7 @@ LensPulse.open(context)                            // open the screen from code
 **Network calls** — use `lenspulse-okhttp` instead of `lenspulse`, and add the interceptor:
 
 ```kotlin
-implementation("com.github.ravioriginfo.LensPulse:lenspulse-okhttp:0.1.1")
+implementation("com.github.ravioriginfo.LensPulse:lenspulse-okhttp:0.1.2")
 ```
 ```kotlin
 OkHttpClient.Builder().addInterceptor(LensPulseInterceptor()).build()
@@ -76,7 +76,7 @@ pluginManagement {
 ```
 ```kotlin
 plugins {
-    id("com.github.ravioriginfo.LensPulse") version "0.1.1"
+    id("com.github.ravioriginfo.LensPulse") version "0.1.2"
 }
 ```
 
@@ -96,4 +96,4 @@ With the plugin added, `false` removes LensPulse from your APK completely.
 
 All options, troubleshooting and details: **[docs/GUIDE.md](docs/GUIDE.md)**
 
-Needs `minSdk` 27 and Android Gradle Plugin 9.5+.
+Needs `minSdk` 26, `compileSdk` 36+ and Android Gradle Plugin 9.5+.

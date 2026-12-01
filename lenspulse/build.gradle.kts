@@ -6,10 +6,10 @@ plugins {
 android {
     namespace = "com.ravi.lenspulse"
     compileSdk {
-        version = release(37)
+        version = release(36)
     }
     defaultConfig {
-        minSdk = 27
+        minSdk = 26
         consumerProguardFiles("consumer-rules.pro")
     }
     publishing {

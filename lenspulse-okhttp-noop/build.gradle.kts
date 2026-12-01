@@ -8,10 +8,10 @@ plugins {
 android {
     namespace = "com.ravi.lenspulse.okhttp.noop"
     compileSdk {
-        version = release(37)
+        version = release(36)
     }
     defaultConfig {
-        minSdk = 27
+        minSdk = 26
     }
     publishing {
         singleVariant("release") {
