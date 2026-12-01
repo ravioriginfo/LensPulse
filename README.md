@@ -23,7 +23,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("com.github.ravioriginfo.LensPulse:lenspulse:0.1.2")
+    implementation("com.github.ravioriginfo.LensPulse:lenspulse:0.1.3")
 }
 ```
 
@@ -55,7 +55,7 @@ LensPulse.open(context)                            // open the screen from code
 **Network calls** — use `lenspulse-okhttp` instead of `lenspulse`, and add the interceptor:
 
 ```kotlin
-implementation("com.github.ravioriginfo.LensPulse:lenspulse-okhttp:0.1.2")
+implementation("com.github.ravioriginfo.LensPulse:lenspulse-okhttp:0.1.3")
 ```
 ```kotlin
 OkHttpClient.Builder().addInterceptor(LensPulseInterceptor()).build()
@@ -76,7 +76,7 @@ pluginManagement {
 ```
 ```kotlin
 plugins {
-    id("com.github.ravioriginfo.LensPulse") version "0.1.2"
+    id("com.github.ravioriginfo.LensPulse") version "0.1.3"
 }
 ```
 

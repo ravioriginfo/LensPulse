@@ -54,12 +54,12 @@ dependencyResolutionManagement {
 ```kotlin
 plugins {
     id("com.android.application")
-    id("com.github.ravioriginfo.LensPulse") version "0.1.2"
+    id("com.github.ravioriginfo.LensPulse") version "0.1.3"
 }
 
 dependencies {
     // includes the core library
-    implementation("com.github.ravioriginfo.LensPulse:lenspulse-okhttp:0.1.2")
+    implementation("com.github.ravioriginfo.LensPulse:lenspulse-okhttp:0.1.3")
 }
 ```
 
@@ -192,7 +192,7 @@ Apply the plugin in every module whose code you want in the Flow tab:
 // feature/cart/build.gradle.kts
 plugins {
     id("com.android.library")
-    id("com.github.ravioriginfo.LensPulse") version "0.1.2"
+    id("com.github.ravioriginfo.LensPulse") version "0.1.3"
 }
 ```
 
@@ -229,13 +229,10 @@ later instead.
 
 For changing LensPulse itself, not for using it.
 
-**Release a version:** set `lensPulse.version` in `gradle.properties`, commit, then
-
-```sh
-git tag 0.1.2 && git push origin main 0.1.2
-```
-
-JitPack builds the tag on first request (`jitpack.yml` holds the steps).
+**Release a version:** bump `lensPulse.version` in `gradle.properties` and push to `main`. The
+`Build & Release` GitHub Action (`.github/workflows/release.yml`) builds and tests, updates the
+version in the README and this guide, tags the commit, creates the GitHub release and starts the
+JitPack build (`jitpack.yml` holds JitPack's steps). Pushes that keep the version just build and test.
 
 **Try changes in another project before releasing:** publish to your machine with
 
