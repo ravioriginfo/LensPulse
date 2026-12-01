@@ -251,6 +251,11 @@ signature with an empty body to the no-op version. `LensPulseConfig` is shared s
 to do there. `./gradlew checkNoopApi` compares the compiled classes and fails on any difference;
 it also runs before every publish.
 
+**Keep the agent skill in step:** `plugins/lenspulse/skills/lenspulse-setup/SKILL.md` tells coding
+agents how to set LensPulse up (`llms.txt` points other agents to it). When setup steps, requirements
+or public API change, update it too. Its version numbers are bumped by the release action like the
+docs'.
+
 **Repository layout:**
 
 | Path | |
@@ -259,5 +264,7 @@ it also runs before every publish.
 | `lenspulse-okhttp/` | OkHttp interceptor |
 | `lenspulse-noop/`, `lenspulse-okhttp-noop/` | No-op versions |
 | `build-logic/` | Gradle plugin (tracing, snippets, switch, no-op swap) |
+| `plugins/lenspulse/`, `.claude-plugin/` | Agent skill + Claude Code plugin marketplace |
+| `llms.txt` | Entry point for AI agents |
 | `jitpack.yml` | How JitPack builds a tag |
 | `app/` | Sample app |

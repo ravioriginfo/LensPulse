@@ -1,0 +1,10 @@
+{
+  "name": "lenspulse",
+  "description": "Add LensPulse (on-device logs, crashes, network, ANRs and code flow viewer) to any Android project.",
+  "author": {
+    "name": "ravioriginfo"
+  },
+  "homepage": "https://github.com/ravioriginfo/LensPulse",
+  "repository": "https://github.com/ravioriginfo/LensPulse",
+  "keywords": ["android", "debugging", "gradle"]
+}

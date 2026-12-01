@@ -63,11 +63,14 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Keep the install snippets in the docs on the version being released.
+          # Keep the install snippets in the docs and the agent skill on the version being released.
           sed -i -E \
             -e "s/(com\.github\.ravioriginfo\.LensPulse:[a-z-]+:)[0-9]+\.[0-9]+\.[0-9]+/\1$V/g" \
             -e "s/(id\(\"com\.github\.ravioriginfo\.LensPulse\"\) version \")[0-9]+\.[0-9]+\.[0-9]+/\1$V/g" \
-            README.md docs/GUIDE.md
+            -e "s/(id 'com\.github\.ravioriginfo\.LensPulse' version ')[0-9]+\.[0-9]+\.[0-9]+/\1$V/g" \
+            -e "s/(LensPulse version to use: \*\*)[0-9]+\.[0-9]+\.[0-9]+/\1$V/g" \
+            -e "s/^(lenspulse = \")[0-9]+\.[0-9]+\.[0-9]+/\1$V/g" \
+            README.md docs/GUIDE.md llms.txt plugins/lenspulse/skills/lenspulse-setup/SKILL.md
           if ! git diff --quiet; then
             git commit -am "Docs: version $V"
             git pull --rebase origin main
