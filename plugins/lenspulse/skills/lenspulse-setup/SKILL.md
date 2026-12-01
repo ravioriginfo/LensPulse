@@ -5,7 +5,7 @@ description: Add LensPulse to an Android app — the on-device debug viewer (flo
 
 # Add LensPulse to an Android project
 
-LensPulse version to use: **0.1.3**. All artifacts are on JitPack as
+LensPulse version to use: **0.1.4**. All artifacts are on JitPack as
 `com.github.ravioriginfo.LensPulse:<artifact>:<version>`; the Gradle plugin id is
 `com.github.ravioriginfo.LensPulse`. Full reference:
 https://github.com/ravioriginfo/LensPulse/blob/main/docs/GUIDE.md
@@ -84,17 +84,17 @@ Pick `lenspulse-okhttp` if OkHttp/Retrofit is used, otherwise `lenspulse`. Add i
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation("com.github.ravioriginfo.LensPulse:lenspulse-okhttp:0.1.3")   // or :lenspulse:
+    implementation("com.github.ravioriginfo.LensPulse:lenspulse-okhttp:0.1.4")   // or :lenspulse:
 }
 ```
 
-Groovy: `implementation 'com.github.ravioriginfo.LensPulse:lenspulse-okhttp:0.1.3'`.
+Groovy: `implementation 'com.github.ravioriginfo.LensPulse:lenspulse-okhttp:0.1.4'`.
 
 With a version catalog, follow its style instead:
 
 ```toml
 [versions]
-lenspulse = "0.1.3"
+lenspulse = "0.1.4"
 
 [libraries]
 lenspulse = { module = "com.github.ravioriginfo.LensPulse:lenspulse", version.ref = "lenspulse" }
@@ -116,11 +116,11 @@ In the app module's `plugins {}` block, after the Android plugin:
 ```kotlin
 plugins {
     id("com.android.application")
-    id("com.github.ravioriginfo.LensPulse") version "0.1.3"
+    id("com.github.ravioriginfo.LensPulse") version "0.1.4"
 }
 ```
 
-Groovy: `id 'com.github.ravioriginfo.LensPulse' version '0.1.3'`.
+Groovy: `id 'com.github.ravioriginfo.LensPulse' version '0.1.4'`.
 
 - If the root `build.gradle(.kts)` declares plugins with `apply false`, you may declare it there with
   `version … apply false` and use `id("com.github.ravioriginfo.LensPulse")` without a version in modules.

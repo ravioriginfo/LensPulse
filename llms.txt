@@ -2,8 +2,8 @@
 
 > On-device debug viewer for Android apps: a floating bubble that shows logcat, crashes, ANRs,
 > screens, taps, network calls (OkHttp) and a code-flow tree in one timeline. Distributed on JitPack
-> as com.github.ravioriginfo.LensPulse:lenspulse:0.1.3 (and lenspulse-okhttp), with a Gradle plugin
-> id("com.github.ravioriginfo.LensPulse") version "0.1.3".
+> as com.github.ravioriginfo.LensPulse:lenspulse:0.1.4 (and lenspulse-okhttp), with a Gradle plugin
+> id("com.github.ravioriginfo.LensPulse") version "0.1.4".
 
 Coding agents: to add LensPulse to an Android project, follow the setup instructions step by step.
 

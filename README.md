@@ -43,7 +43,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("com.github.ravioriginfo.LensPulse:lenspulse:0.1.3")
+    implementation("com.github.ravioriginfo.LensPulse:lenspulse:0.1.4")
 }
 ```
 
@@ -90,7 +90,7 @@ The agent checks your project's SDK levels, adds the repository, dependency, plu
 Swap `lenspulse` for `lenspulse-okhttp` (it includes the core library):
 
 ```kotlin
-implementation("com.github.ravioriginfo.LensPulse:lenspulse-okhttp:0.1.3")
+implementation("com.github.ravioriginfo.LensPulse:lenspulse-okhttp:0.1.4")
 ```
 
 Add the interceptor to your OkHttp client (Retrofit uses it too):
@@ -110,7 +110,7 @@ Add the plugin to `app/build.gradle.kts`:
 ```kotlin
 plugins {
     id("com.android.application")
-    id("com.github.ravioriginfo.LensPulse") version "0.1.3"
+    id("com.github.ravioriginfo.LensPulse") version "0.1.4"
 }
 ```
 
@@ -121,11 +121,11 @@ plugins {
 ```kotlin
 plugins {
     id("com.android.application")
-    id("com.github.ravioriginfo.LensPulse") version "0.1.3"
+    id("com.github.ravioriginfo.LensPulse") version "0.1.4"
 }
 
 dependencies {
-    implementation("com.github.ravioriginfo.LensPulse:lenspulse-okhttp:0.1.3")
+    implementation("com.github.ravioriginfo.LensPulse:lenspulse-okhttp:0.1.4")
 }
 ```
 

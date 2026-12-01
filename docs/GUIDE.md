@@ -54,12 +54,12 @@ dependencyResolutionManagement {
 ```kotlin
 plugins {
     id("com.android.application")
-    id("com.github.ravioriginfo.LensPulse") version "0.1.3"
+    id("com.github.ravioriginfo.LensPulse") version "0.1.4"
 }
 
 dependencies {
     // includes the core library
-    implementation("com.github.ravioriginfo.LensPulse:lenspulse-okhttp:0.1.3")
+    implementation("com.github.ravioriginfo.LensPulse:lenspulse-okhttp:0.1.4")
 }
 ```
 
@@ -192,7 +192,7 @@ Apply the plugin in every module whose code you want in the Flow tab:
 // feature/cart/build.gradle.kts
 plugins {
     id("com.android.library")
-    id("com.github.ravioriginfo.LensPulse") version "0.1.3"
+    id("com.github.ravioriginfo.LensPulse") version "0.1.4"
 }
 ```
 
